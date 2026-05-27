@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  transactions Transaction[]
+  categories   Category[]
+  budgets      Budget[]
+  importLogs   ImportLog[]
+  alerts       Alert[]
+}
+
+model Transaction {
+  id               String   @id @default(uuid())
+  userId           String
+  date             DateTime
+  description      String
+  rawDescription   String
+  amount           Decimal  @db.Decimal(10, 2)
+  categoryId       String?
+  isManualCategory Boolean  @default(false)
+  source           String   @default("td_csv")
+  importLogId      String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category  Category?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  importLog ImportLog? @relation(fields: [importLogId], references: [id], onDelete: SetNull)
+
+  @@index([userId, date])
+  @@index([userId, categoryId])
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  userId    String?
+  name      String
+  color     String
+  icon      String
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user         User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+  budgets      Budget[]
+
+  @@index([userId])
+}
+
+model Budget {
+  id           String   @id @default(uuid())
+  userId       String
+  categoryId   String
+  monthlyLimit Decimal  @db.Decimal(10, 2)
+  month        String   // format: "2026-05"
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, categoryId, month])
+  @@index([userId, month])
+}
+
+model ImportLog {
+  id           String   @id @default(uuid())
+  userId       String
+  filename     String
+  rowCount     Int
+  skippedCount Int      @default(0)
+  importedAt   DateTime @default(now())
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@index([userId])
+}
+
+model Alert {
+  id          String   @id @default(uuid())
+  userId      String
+  type        String   // spending_spike | new_merchant | budget_warning | unusual_transaction
+  title       String
+  message     String
+  isDismissed Boolean  @default(false)
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isDismissed])
+}
