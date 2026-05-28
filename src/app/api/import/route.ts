@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { importRequestSchema } from "@/lib/validators";
+import { generateAlerts } from "@/lib/alerts";
 
 export async function GET() {
   try {
@@ -93,6 +94,15 @@ export async function POST(request: Request) {
       });
 
       await prisma.transaction.createMany({ data: transactionData });
+
+      // Generate alerts based on new transactions
+      await generateAlerts(userId, transactionData.map((td) => ({
+        description: td.description,
+        rawDescription: td.rawDescription,
+        amount: Number(td.amount),
+        date: td.date,
+        categoryId: td.categoryId ?? null,
+      })));
     }
 
     return NextResponse.json({
