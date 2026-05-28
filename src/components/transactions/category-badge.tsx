@@ -1,0 +1,73 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+
+interface Category {
+  id: string;
+  name: string;
+  color: string;
+}
+
+interface CategoryBadgeProps {
+  category: Category | null;
+  categories: Category[];
+  onCategoryChange: (categoryId: string | null) => void;
+}
+
+export function CategoryBadge({ category, categories, onCategoryChange }: CategoryBadgeProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <div className="relative" ref={dropdownRef}>
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors hover:opacity-80"
+        style={{
+          backgroundColor: category ? `${category.color}20` : "#f4f4f5",
+          color: category ? category.color : "#71717a",
+        }}
+      >
+        <span
+          className="h-2 w-2 rounded-full"
+          style={{ backgroundColor: category?.color ?? "#a1a1aa" }}
+        />
+        {category?.name ?? "Uncategorized"}
+      </button>
+
+      {isOpen ? (
+        <div className="absolute left-0 top-full z-10 mt-1 w-48 rounded-lg border border-zinc-200 bg-white py-1 shadow-lg">
+          <button
+            onClick={() => { onCategoryChange(null); setIsOpen(false); }}
+            className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-zinc-500 hover:bg-zinc-50"
+          >
+            <span className="h-2 w-2 rounded-full bg-zinc-300" />
+            Uncategorized
+          </button>
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => { onCategoryChange(cat.id); setIsOpen(false); }}
+              className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-zinc-50 ${
+                category?.id === cat.id ? "bg-zinc-50 font-medium" : "text-zinc-700"
+              }`}
+            >
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: cat.color }} />
+              {cat.name}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
