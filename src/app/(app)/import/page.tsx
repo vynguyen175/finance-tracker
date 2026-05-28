@@ -1,8 +1,172 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { FileUpload } from "@/components/import/file-upload";
+import { PreviewTable } from "@/components/import/preview-table";
+import { ImportHistory } from "@/components/import/import-history";
+import { parseTdCsv, ParsedTransaction, ParseError } from "@/lib/csv-parser";
+
+type ImportStep = "upload" | "preview" | "done";
+
+interface ImportResult {
+  imported: number;
+  skipped: number;
+}
+
+interface ImportLogEntry {
+  id: string;
+  filename: string;
+  rowCount: number;
+  skippedCount: number;
+  importedAt: string;
+}
+
 export default function ImportPage() {
+  const [step, setStep] = useState<ImportStep>("upload");
+  const [filename, setFilename] = useState("");
+  const [transactions, setTransactions] = useState<ParsedTransaction[]>([]);
+  const [errors, setErrors] = useState<ParseError[]>([]);
+  const [duplicateIndices, setDuplicateIndices] = useState<Set<number>>(new Set());
+  const [isImporting, setIsImporting] = useState(false);
+  const [result, setResult] = useState<ImportResult | null>(null);
+  const [importError, setImportError] = useState("");
+  const [history, setHistory] = useState<ImportLogEntry[]>([]);
+
+  useEffect(() => {
+    fetchHistory();
+  }, []);
+
+  async function fetchHistory() {
+    try {
+      const res = await fetch("/api/import");
+      if (res.ok) {
+        const data = await res.json();
+        setHistory(data.logs);
+      }
+    } catch {
+      // History is non-critical
+    }
+  }
+
+  function handleFileSelected(file: File) {
+    setFilename(file.name);
+    setImportError("");
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const text = e.target?.result as string;
+      const parsed = parseTdCsv(text);
+      setTransactions(parsed.transactions);
+      setErrors(parsed.errors);
+      setDuplicateIndices(new Set());
+      setStep("preview");
+    };
+    reader.readAsText(file);
+  }
+
+  async function handleImport() {
+    setIsImporting(true);
+    setImportError("");
+
+    try {
+      const res = await fetch("/api/import", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          filename,
+          transactions: transactions.filter((_, i) => !duplicateIndices.has(i)),
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setImportError(data.error);
+        setIsImporting(false);
+        return;
+      }
+
+      setResult({ imported: data.imported, skipped: data.skipped });
+      setStep("done");
+      fetchHistory();
+    } catch {
+      setImportError("Something went wrong. Please try again.");
+    } finally {
+      setIsImporting(false);
+    }
+  }
+
+  function handleReset() {
+    setStep("upload");
+    setFilename("");
+    setTransactions([]);
+    setErrors([]);
+    setDuplicateIndices(new Set());
+    setResult(null);
+    setImportError("");
+  }
+
   return (
-    <div>
-      <h1 className="text-2xl font-bold text-zinc-900">Import</h1>
-      <p className="mt-2 text-zinc-600">Upload your TD bank CSV here.</p>
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold text-zinc-900">Import Transactions</h1>
+
+      <Card>
+        {step === "upload" ? (
+          <FileUpload onFileSelected={handleFileSelected} />
+        ) : null}
+
+        {step === "preview" ? (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-zinc-900">
+                Preview: {filename}
+              </h2>
+              <div className="flex gap-2">
+                <Button variant="secondary" onClick={handleReset}>
+                  Cancel
+                </Button>
+                <Button
+                  onClick={handleImport}
+                  isLoading={isImporting}
+                  disabled={transactions.length === 0}
+                >
+                  Import {transactions.filter((_, i) => !duplicateIndices.has(i)).length} transactions
+                </Button>
+              </div>
+            </div>
+
+            {importError ? (
+              <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{importError}</p>
+            ) : null}
+
+            <PreviewTable
+              transactions={transactions}
+              errors={errors}
+              duplicateIndices={duplicateIndices}
+            />
+          </div>
+        ) : null}
+
+        {step === "done" && result ? (
+          <div className="space-y-4 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100">
+              <svg className="h-6 w-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h2 className="text-lg font-semibold text-zinc-900">Import Complete</h2>
+            <p className="text-sm text-zinc-600">
+              {result.imported} transactions imported
+              {result.skipped > 0 ? `, ${result.skipped} duplicates skipped` : ""}
+            </p>
+            <Button onClick={handleReset}>Import Another File</Button>
+          </div>
+        ) : null}
+      </Card>
+
+      <ImportHistory logs={history} />
     </div>
   );
 }
