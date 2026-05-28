@@ -58,3 +58,35 @@ export async function PATCH(
     );
   }
 }
+
+export async function DELETE(
+  _request: Request,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const transaction = await prisma.transaction.findFirst({
+      where: { id: params.id, userId: session.user.id },
+    });
+
+    if (!transaction) {
+      return NextResponse.json({ error: "Transaction not found" }, { status: 404 });
+    }
+
+    await prisma.transaction.delete({
+      where: { id: params.id },
+    });
+
+    return NextResponse.json({ message: "Transaction deleted" });
+  } catch (error) {
+    console.error("Transaction delete error:", error);
+    return NextResponse.json(
+      { error: "Something went wrong." },
+      { status: 500 }
+    );
+  }
+}
