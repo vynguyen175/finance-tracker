@@ -66,6 +66,16 @@ export const categoryUpdateSchema = z.object({
   categoryId: z.string().nullable(),
 });
 
+export const createBudgetSchema = z.object({
+  categoryId: z.string().min(1, "Category is required"),
+  monthlyLimit: z.number().positive("Limit must be greater than 0"),
+  month: z.string().regex(/^\d{4}-\d{2}$/, "Month must be YYYY-MM format"),
+});
+
+export const updateBudgetSchema = z.object({
+  monthlyLimit: z.number().positive("Limit must be greater than 0"),
+});
+
 export type ImportTransaction = z.infer<typeof importTransactionSchema>;
 export type ImportRequest = z.infer<typeof importRequestSchema>;
 export type TransactionQuery = z.infer<typeof transactionQuerySchema>;
