@@ -1,0 +1,109 @@
+import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { importRequestSchema } from "@/lib/validators";
+
+export async function GET() {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const logs = await prisma.importLog.findMany({
+      where: { userId: session.user.id },
+      orderBy: { importedAt: "desc" },
+      take: 20,
+    });
+
+    return NextResponse.json({ logs });
+  } catch (error) {
+    console.error("Import history error:", error);
+    return NextResponse.json({ error: "Something went wrong." }, { status: 500 });
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const body = await request.json();
+    const parsed = importRequestSchema.safeParse(body);
+    if (!parsed.success) {
+      const msg = parsed.error.issues[0]?.message ?? "Invalid input";
+      return NextResponse.json({ error: msg }, { status: 400 });
+    }
+
+    const { filename, transactions } = parsed.data;
+    const userId = session.user.id;
+
+    // Fetch existing transactions to check for duplicates
+    const existing = await prisma.transaction.findMany({
+      where: { userId },
+      select: { date: true, amount: true, rawDescription: true },
+    });
+
+    const existingSet = new Set(
+      existing.map((t) => `${t.date.toISOString()}|${t.amount}|${t.rawDescription}`)
+    );
+
+    const newTransactions: typeof transactions = [];
+    let skippedCount = 0;
+
+    for (const tx of transactions) {
+      const [month, day, year] = tx.date.split("/");
+      const dateObj = new Date(`${year}-${month}-${day}T00:00:00.000Z`);
+      const key = `${dateObj.toISOString()}|${tx.amount}|${tx.rawDescription}`;
+
+      if (existingSet.has(key)) {
+        skippedCount++;
+      } else {
+        newTransactions.push(tx);
+      }
+    }
+
+    // Create import log
+    const importLog = await prisma.importLog.create({
+      data: {
+        userId,
+        filename,
+        rowCount: newTransactions.length,
+        skippedCount,
+      },
+    });
+
+    // Insert transactions
+    if (newTransactions.length > 0) {
+      const transactionData = newTransactions.map((tx) => {
+        const [month, day, year] = tx.date.split("/");
+        return {
+          userId,
+          date: new Date(`${year}-${month}-${day}T00:00:00.000Z`),
+          description: tx.description,
+          rawDescription: tx.rawDescription,
+          amount: tx.amount,
+          source: "td_csv",
+          importLogId: importLog.id,
+        };
+      });
+
+      await prisma.transaction.createMany({ data: transactionData });
+    }
+
+    return NextResponse.json({
+      imported: newTransactions.length,
+      skipped: skippedCount,
+      importLogId: importLog.id,
+    }, { status: 201 });
+  } catch (error) {
+    console.error("Import error:", error);
+    return NextResponse.json(
+      { error: "Something went wrong during import." },
+      { status: 500 }
+    );
+  }
+}
