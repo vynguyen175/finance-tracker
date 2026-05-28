@@ -33,3 +33,38 @@ export const loginSchema = z.object({
 
 export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
+
+export const importTransactionSchema = z.object({
+  date: z.string().regex(/^\d{2}\/\d{2}\/\d{4}$/, "Invalid date format"),
+  rawDescription: z.string().min(1, "Description is required"),
+  description: z.string().min(1, "Cleaned description is required"),
+  amount: z.number().refine((n) => n !== 0, "Amount cannot be zero"),
+});
+
+export const importRequestSchema = z.object({
+  filename: z.string().min(1, "Filename is required"),
+  transactions: z
+    .array(importTransactionSchema)
+    .min(1, "No transactions to import")
+    .max(10000, "Too many transactions (max 10,000)"),
+});
+
+export const transactionQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  search: z.string().optional().default(""),
+  category: z.string().optional().default(""),
+  dateFrom: z.string().optional().default(""),
+  dateTo: z.string().optional().default(""),
+  minAmount: z.coerce.number().optional(),
+  maxAmount: z.coerce.number().optional(),
+  sortBy: z.enum(["date", "amount", "description", "category"]).default("date"),
+  sortOrder: z.enum(["asc", "desc"]).default("desc"),
+});
+
+export const categoryUpdateSchema = z.object({
+  categoryId: z.string().nullable(),
+});
+
+export type ImportTransaction = z.infer<typeof importTransactionSchema>;
+export type ImportRequest = z.infer<typeof importRequestSchema>;
+export type TransactionQuery = z.infer<typeof transactionQuerySchema>;
