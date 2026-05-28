@@ -39,6 +39,7 @@ export const importTransactionSchema = z.object({
   rawDescription: z.string().min(1, "Description is required"),
   description: z.string().min(1, "Cleaned description is required"),
   amount: z.number().refine((n) => n !== 0, "Amount cannot be zero"),
+  categoryId: z.string().nullable().optional(),
 });
 
 export const importRequestSchema = z.object({

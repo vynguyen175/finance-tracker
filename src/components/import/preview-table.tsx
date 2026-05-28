@@ -1,12 +1,19 @@
 import { ParsedTransaction, ParseError } from "@/lib/csv-parser";
 
+interface CategoryInfo {
+  id: string;
+  name: string;
+  color: string;
+}
+
 interface PreviewTableProps {
   transactions: ParsedTransaction[];
   errors: ParseError[];
   duplicateIndices: Set<number>;
+  categories?: (CategoryInfo | null)[];
 }
 
-export function PreviewTable({ transactions, errors, duplicateIndices }: PreviewTableProps) {
+export function PreviewTable({ transactions, errors, duplicateIndices, categories }: PreviewTableProps) {
   const newCount = transactions.filter((_, i) => !duplicateIndices.has(i)).length;
   const dupCount = duplicateIndices.size;
   const errCount = errors.length;
@@ -36,13 +43,16 @@ export function PreviewTable({ transactions, errors, duplicateIndices }: Preview
               <th className="px-4 py-2 text-left font-medium text-zinc-600">Date</th>
               <th className="px-4 py-2 text-left font-medium text-zinc-600">Description</th>
               <th className="px-4 py-2 text-right font-medium text-zinc-600">Amount</th>
+              {categories ? (
+                <th className="px-4 py-2 text-left font-medium text-zinc-600">Category</th>
+              ) : null}
               <th className="px-4 py-2 text-left font-medium text-zinc-600">Status</th>
             </tr>
           </thead>
           <tbody>
             {errors.map((err) => (
               <tr key={`err-${err.row}`} className="border-b border-zinc-100 bg-red-50">
-                <td colSpan={3} className="px-4 py-2 text-red-700">
+                <td colSpan={categories ? 4 : 3} className="px-4 py-2 text-red-700">
                   Row {err.row}: {err.message}
                 </td>
                 <td className="px-4 py-2">
@@ -52,6 +62,7 @@ export function PreviewTable({ transactions, errors, duplicateIndices }: Preview
             ))}
             {transactions.map((tx, i) => {
               const isDuplicate = duplicateIndices.has(i);
+              const cat = categories?.[i];
               return (
                 <tr
                   key={i}
@@ -62,6 +73,24 @@ export function PreviewTable({ transactions, errors, duplicateIndices }: Preview
                   <td className={`px-4 py-2 text-right font-mono ${tx.amount < 0 ? "text-red-600" : "text-emerald-600"}`}>
                     {tx.amount < 0 ? "-" : "+"}${Math.abs(tx.amount).toFixed(2)}
                   </td>
+                  {categories ? (
+                    <td className="px-4 py-2">
+                      {cat ? (
+                        <span
+                          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium"
+                          style={{
+                            backgroundColor: `${cat.color}20`,
+                            color: cat.color,
+                          }}
+                        >
+                          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: cat.color }} />
+                          {cat.name}
+                        </span>
+                      ) : (
+                        <span className="text-xs text-zinc-400">Uncategorized</span>
+                      )}
+                    </td>
+                  ) : null}
                   <td className="px-4 py-2">
                     {isDuplicate ? (
                       <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">Duplicate</span>

@@ -8,7 +8,13 @@ import { PreviewTable } from "@/components/import/preview-table";
 import { ImportHistory } from "@/components/import/import-history";
 import { parseTdCsv, ParsedTransaction, ParseError } from "@/lib/csv-parser";
 
-type ImportStep = "upload" | "preview" | "done";
+type ImportStep = "upload" | "preview" | "categorized" | "done";
+
+interface CategoryInfo {
+  id: string;
+  name: string;
+  color: string;
+}
 
 interface ImportResult {
   imported: number;
@@ -29,6 +35,9 @@ export default function ImportPage() {
   const [transactions, setTransactions] = useState<ParsedTransaction[]>([]);
   const [errors, setErrors] = useState<ParseError[]>([]);
   const [duplicateIndices, setDuplicateIndices] = useState<Set<number>>(new Set());
+  const [categories, setCategories] = useState<(CategoryInfo | null)[]>([]);
+  const [isCategorizing, setIsCategorizing] = useState(false);
+  const [usedAI, setUsedAI] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
   const [result, setResult] = useState<ImportResult | null>(null);
   const [importError, setImportError] = useState("");
@@ -61,9 +70,39 @@ export default function ImportPage() {
       setTransactions(parsed.transactions);
       setErrors(parsed.errors);
       setDuplicateIndices(new Set());
+      setCategories([]);
       setStep("preview");
     };
     reader.readAsText(file);
+  }
+
+  async function handleCategorize() {
+    setIsCategorizing(true);
+    setImportError("");
+
+    try {
+      const descriptions = transactions.map((tx) => tx.rawDescription);
+      const res = await fetch("/api/categorize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ descriptions }),
+      });
+
+      if (!res.ok) {
+        setImportError("Categorization failed. You can still import without categories.");
+        setIsCategorizing(false);
+        return;
+      }
+
+      const data = await res.json();
+      setCategories(data.categories);
+      setUsedAI(data.usedAI);
+      setStep("categorized");
+    } catch {
+      setImportError("Categorization failed. You can still import without categories.");
+    } finally {
+      setIsCategorizing(false);
+    }
   }
 
   async function handleImport() {
@@ -71,12 +110,19 @@ export default function ImportPage() {
     setImportError("");
 
     try {
+      const txToImport = transactions
+        .map((tx, i) => ({
+          ...tx,
+          categoryId: categories[i]?.id ?? null,
+        }))
+        .filter((_, i) => !duplicateIndices.has(i));
+
       const res = await fetch("/api/import", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           filename,
-          transactions: transactions.filter((_, i) => !duplicateIndices.has(i)),
+          transactions: txToImport,
         }),
       });
 
@@ -104,9 +150,13 @@ export default function ImportPage() {
     setTransactions([]);
     setErrors([]);
     setDuplicateIndices(new Set());
+    setCategories([]);
+    setUsedAI(false);
     setResult(null);
     setImportError("");
   }
+
+  const newCount = transactions.filter((_, i) => !duplicateIndices.has(i)).length;
 
   return (
     <div className="space-y-6">
@@ -128,11 +178,11 @@ export default function ImportPage() {
                   Cancel
                 </Button>
                 <Button
-                  onClick={handleImport}
-                  isLoading={isImporting}
+                  onClick={handleCategorize}
+                  isLoading={isCategorizing}
                   disabled={transactions.length === 0}
                 >
-                  Import {transactions.filter((_, i) => !duplicateIndices.has(i)).length} transactions
+                  Categorize {newCount} transactions
                 </Button>
               </div>
             </div>
@@ -145,6 +195,50 @@ export default function ImportPage() {
               transactions={transactions}
               errors={errors}
               duplicateIndices={duplicateIndices}
+            />
+
+            <div className="flex justify-end">
+              <Button variant="ghost" onClick={handleImport} isLoading={isImporting}>
+                Skip categorization and import
+              </Button>
+            </div>
+          </div>
+        ) : null}
+
+        {step === "categorized" ? (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-semibold text-zinc-900">
+                  Review Categories: {filename}
+                </h2>
+                <p className="mt-1 text-sm text-zinc-500">
+                  Categorized using {usedAI ? "AI" : "keyword matching"}. Review before importing.
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <Button variant="secondary" onClick={handleReset}>
+                  Cancel
+                </Button>
+                <Button
+                  onClick={handleImport}
+                  isLoading={isImporting}
+                  disabled={transactions.length === 0}
+                >
+                  Import {newCount} transactions
+                </Button>
+              </div>
+            </div>
+
+            {importError ? (
+              <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{importError}</p>
+            ) : null}
+
+            <PreviewTable
+              transactions={transactions}
+              errors={errors}
+              duplicateIndices={duplicateIndices}
+              categories={categories}
             />
           </div>
         ) : null}

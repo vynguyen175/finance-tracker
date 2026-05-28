@@ -86,6 +86,7 @@ export async function POST(request: Request) {
           description: tx.description,
           rawDescription: tx.rawDescription,
           amount: tx.amount,
+          categoryId: tx.categoryId ?? null,
           source: "td_csv",
           importLogId: importLog.id,
         };
