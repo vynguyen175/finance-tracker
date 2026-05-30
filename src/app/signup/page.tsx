@@ -8,12 +8,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { signupSchema } from "@/lib/validators";
+import { PasswordStrength } from "@/components/ui/password-strength";
 
 export default function SignupPage() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState("");
+  const [password, setPassword] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -105,14 +107,21 @@ export default function SignupPage() {
               error={errors.email}
             />
 
-            <Input
-              label="Password"
-              name="password"
-              type="password"
-              placeholder="At least 8 characters"
-              autoComplete="new-password"
-              error={errors.password}
-            />
+            <div>
+              <Input
+                label="Password"
+                name="password"
+                type="password"
+                placeholder="At least 8 characters"
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                error={errors.password}
+              />
+              <div className="mt-2">
+                <PasswordStrength password={password} />
+              </div>
+            </div>
 
             <Input
               label="Confirm password"
