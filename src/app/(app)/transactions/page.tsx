@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { CategoryBadge } from "@/components/transactions/category-badge";
 import { Pagination } from "@/components/transactions/pagination";
 import { SearchFilters } from "@/components/transactions/search-filters";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { useToast } from "@/components/ui/toast";
 
 interface Category {
   id: string;
@@ -35,12 +37,14 @@ type SortBy = "date" | "amount" | "description" | "category";
 type SortOrder = "asc" | "desc";
 
 export default function TransactionsPage() {
+  const { toast } = useToast();
   const [data, setData] = useState<TransactionsResponse | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [sortBy, setSortBy] = useState<SortBy>("date");
   const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
+  const [deleteId, setDeleteId] = useState<string | null>(null);
   const [filters, setFilters] = useState({
     search: "",
     category: "",
@@ -107,17 +111,23 @@ export default function TransactionsPage() {
     setPage(1);
   }
 
-  async function handleDelete(transactionId: string) {
+  async function handleDelete() {
+    if (!deleteId) return;
     try {
-      const res = await fetch(`/api/transactions/${transactionId}`, {
+      const res = await fetch(`/api/transactions/${deleteId}`, {
         method: "DELETE",
       });
 
       if (res.ok) {
+        toast("Transaction deleted");
         fetchTransactions();
+      } else {
+        toast("Failed to delete transaction", "error");
       }
     } catch {
-      // Handle silently
+      toast("Something went wrong", "error");
+    } finally {
+      setDeleteId(null);
     }
   }
 
@@ -130,10 +140,13 @@ export default function TransactionsPage() {
       });
 
       if (res.ok) {
+        toast("Category updated");
         fetchTransactions();
+      } else {
+        toast("Failed to update category", "error");
       }
     } catch {
-      // Handle silently
+      toast("Something went wrong", "error");
     }
   }
 
@@ -218,7 +231,7 @@ export default function TransactionsPage() {
                       </td>
                       <td className="px-4 py-3 text-right">
                         <button
-                          onClick={() => handleDelete(tx.id)}
+                          onClick={() => setDeleteId(tx.id)}
                           className="text-gray-400 hover:text-red-600 transition-colors"
                         >
                           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -251,6 +264,14 @@ export default function TransactionsPage() {
           </div>
         )}
       </Card>
+
+      <ConfirmDialog
+        isOpen={deleteId !== null}
+        title="Delete transaction?"
+        message="This transaction will be permanently removed. This cannot be undone."
+        onConfirm={handleDelete}
+        onCancel={() => setDeleteId(null)}
+      />
     </div>
   );
 }
