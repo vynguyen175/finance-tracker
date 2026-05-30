@@ -40,7 +40,7 @@ function getProgressColor(percentage: number): string {
   if (percentage >= 100) return "bg-red-500";
   if (percentage >= 80) return "bg-orange-500";
   if (percentage >= 50) return "bg-yellow-500";
-  return "bg-emerald-500";
+  return "bg-blue-500";
 }
 
 export default function BudgetsPage() {
@@ -150,22 +150,22 @@ export default function BudgetsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-zinc-900">Budgets</h1>
+        <h1 className="page-title">Budgets</h1>
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMonth(shiftMonth(month, -1))}
-            className="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100"
+            className="rounded-lg p-2 text-gray-600 hover:bg-gray-100"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
             </svg>
           </button>
-          <span className="text-sm font-medium text-zinc-700 w-40 text-center">
+          <span className="text-sm font-medium text-gray-700 w-40 text-center">
             {formatMonth(month)}
           </span>
           <button
             onClick={() => setMonth(shiftMonth(month, 1))}
-            className="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100"
+            className="rounded-lg p-2 text-gray-600 hover:bg-gray-100"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -176,7 +176,7 @@ export default function BudgetsPage() {
 
       {isLoading ? (
         <div className="flex items-center justify-center py-12">
-          <span className="h-6 w-6 animate-spin rounded-full border-2 border-emerald-600 border-t-transparent" />
+          <span className="h-6 w-6 animate-spin rounded-full border-2 border-[#0d6efd] border-t-transparent" />
         </div>
       ) : (
         <>
@@ -195,7 +195,7 @@ export default function BudgetsPage() {
                             className="h-3 w-3 rounded-full"
                             style={{ backgroundColor: budget.category.color }}
                           />
-                          <span className="font-medium text-zinc-900">{budget.category.name}</span>
+                          <span className="font-medium text-gray-900">{budget.category.name}</span>
                         </div>
                         <div className="flex items-center gap-1">
                           <button
@@ -203,7 +203,7 @@ export default function BudgetsPage() {
                               setEditingId(budget.id);
                               setEditLimit(String(budget.monthlyLimit));
                             }}
-                            className="rounded p-1 text-zinc-400 hover:text-zinc-600"
+                            className="rounded p-1 text-gray-400 hover:text-gray-600"
                           >
                             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z" />
@@ -211,7 +211,7 @@ export default function BudgetsPage() {
                           </button>
                           <button
                             onClick={() => handleDeleteBudget(budget.id)}
-                            className="rounded p-1 text-zinc-400 hover:text-red-600"
+                            className="rounded p-1 text-gray-400 hover:text-red-600"
                           >
                             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
@@ -226,7 +226,7 @@ export default function BudgetsPage() {
                             type="number"
                             value={editLimit}
                             onChange={(e) => setEditLimit(e.target.value)}
-                            className="block w-full rounded-lg border border-zinc-300 px-3 py-1.5 text-sm"
+                            className="block w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm"
                           />
                           <Button size="sm" onClick={() => handleUpdateBudget(budget.id)}>Save</Button>
                           <Button size="sm" variant="ghost" onClick={() => setEditingId(null)}>Cancel</Button>
@@ -234,15 +234,15 @@ export default function BudgetsPage() {
                       ) : (
                         <>
                           <div className="flex items-baseline justify-between text-sm">
-                            <span className="font-mono text-zinc-900">
+                            <span className="font-mono text-gray-900">
                               ${budget.spent.toFixed(2)}
                             </span>
-                            <span className="text-zinc-500">
+                            <span className="text-gray-500">
                               of ${budget.monthlyLimit.toFixed(2)}
                             </span>
                           </div>
 
-                          <div className="h-2 overflow-hidden rounded-full bg-zinc-100">
+                          <div className="h-2 overflow-hidden rounded-full bg-gray-100">
                             <div
                               className={`h-full rounded-full transition-all ${getProgressColor(
                                 (budget.spent / budget.monthlyLimit) * 100
@@ -260,22 +260,22 @@ export default function BudgetsPage() {
           ) : (
             <Card>
               <div className="py-8 text-center">
-                <p className="text-zinc-600">No budgets set for {formatMonth(month)}.</p>
-                <p className="mt-1 text-sm text-zinc-500">Add a budget to start tracking your spending.</p>
+                <p className="text-gray-600">No budgets set for {formatMonth(month)}.</p>
+                <p className="mt-1 text-sm text-gray-500">Add a budget to start tracking your spending.</p>
               </div>
             </Card>
           )}
 
           {showAddForm ? (
             <Card>
-              <h2 className="mb-4 text-lg font-semibold text-zinc-900">Add Budget</h2>
+              <h2 className="mb-4 text-lg font-semibold text-gray-900">Add Budget</h2>
               <div className="flex gap-3">
                 <div className="flex-1">
-                  <label className="block text-sm font-medium text-zinc-700 mb-1">Category</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
                   <select
                     value={newCategoryId}
                     onChange={(e) => setNewCategoryId(e.target.value)}
-                    className="block w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm"
+                    className="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
                   >
                     <option value="">Select category</option>
                     {unbugdetedCategories.map((cat) => (
@@ -284,13 +284,13 @@ export default function BudgetsPage() {
                   </select>
                 </div>
                 <div className="flex-1">
-                  <label className="block text-sm font-medium text-zinc-700 mb-1">Monthly limit ($)</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Monthly limit ($)</label>
                   <input
                     type="number"
                     value={newLimit}
                     onChange={(e) => setNewLimit(e.target.value)}
                     placeholder="500"
-                    className="block w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm"
+                    className="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div className="flex items-end gap-2">

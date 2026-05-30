@@ -60,11 +60,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-md">
+    <div className="flex min-h-screen items-center justify-center px-4 bg-white">
+      <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <h1 className="text-2xl font-bold text-zinc-900">Welcome back</h1>
-          <p className="mt-2 text-sm text-zinc-600">
+          <h1 className="text-2xl font-bold text-gray-900">Welcome back</h1>
+          <p className="mt-2 text-sm text-gray-500">
             Log in to your CashFlow account
           </p>
         </div>
@@ -101,9 +101,9 @@ export default function LoginPage() {
           </form>
         </Card>
 
-        <p className="mt-6 text-center text-sm text-zinc-600">
+        <p className="mt-6 text-center text-sm text-gray-500">
           Don&apos;t have an account?{" "}
-          <Link href="/signup" className="font-medium text-emerald-600 hover:text-emerald-700">
+          <Link href="/signup" className="font-medium text-[#0d6efd] hover:underline">
             Sign up
           </Link>
         </p>

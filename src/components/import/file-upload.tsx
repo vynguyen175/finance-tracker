@@ -65,17 +65,17 @@ export function FileUpload({ onFileSelected, isLoading }: FileUploadProps) {
         onClick={() => inputRef.current?.click()}
         className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-12 transition-colors ${
           isDragging
-            ? "border-emerald-500 bg-emerald-50"
-            : "border-zinc-300 hover:border-zinc-400 hover:bg-zinc-50"
+            ? "border-blue-500 bg-blue-50"
+            : "border-gray-300 hover:border-gray-400 hover:bg-gray-50"
         } ${isLoading ? "pointer-events-none opacity-50" : ""}`}
       >
-        <svg className="mb-3 h-10 w-10 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <svg className="mb-3 h-10 w-10 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
         </svg>
-        <p className="text-sm font-medium text-zinc-700">
+        <p className="text-sm font-medium text-gray-700">
           {isDragging ? "Drop your CSV file here" : "Drag and drop your TD CSV file here"}
         </p>
-        <p className="mt-1 text-xs text-zinc-500">or click to browse (max 5MB)</p>
+        <p className="mt-1 text-xs text-gray-500">or click to browse (max 5MB)</p>
         <input
           ref={inputRef}
           type="file"

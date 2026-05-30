@@ -160,7 +160,7 @@ export default function ImportPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-zinc-900">Import Transactions</h1>
+      <h1 className="page-title">Import Transactions</h1>
 
       <Card>
         {step === "upload" ? (
@@ -170,7 +170,7 @@ export default function ImportPage() {
         {step === "preview" ? (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-zinc-900">
+              <h2 className="text-lg font-semibold text-gray-900">
                 Preview: {filename}
               </h2>
               <div className="flex gap-2">
@@ -209,10 +209,10 @@ export default function ImportPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-semibold text-zinc-900">
+                <h2 className="text-lg font-semibold text-gray-900">
                   Review Categories: {filename}
                 </h2>
-                <p className="mt-1 text-sm text-zinc-500">
+                <p className="mt-1 text-sm text-gray-500">
                   Categorized using {usedAI ? "AI" : "keyword matching"}. Review before importing.
                 </p>
               </div>
@@ -245,13 +245,13 @@ export default function ImportPage() {
 
         {step === "done" && result ? (
           <div className="space-y-4 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100">
-              <svg className="h-6 w-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
+              <svg className="h-6 w-6 text-[#0d6efd]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h2 className="text-lg font-semibold text-zinc-900">Import Complete</h2>
-            <p className="text-sm text-zinc-600">
+            <h2 className="text-lg font-semibold text-gray-900">Import Complete</h2>
+            <p className="text-sm text-gray-600">
               {result.imported} transactions imported
               {result.skipped > 0 ? `, ${result.skipped} duplicates skipped` : ""}
             </p>

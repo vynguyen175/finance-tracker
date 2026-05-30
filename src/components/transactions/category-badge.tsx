@@ -46,20 +46,20 @@ export function CategoryBadge({ category, categories, onCategoryChange }: Catego
       </button>
 
       {isOpen ? (
-        <div className="absolute left-0 top-full z-10 mt-1 w-48 rounded-lg border border-zinc-200 bg-white py-1 shadow-lg">
+        <div className="absolute left-0 top-full z-10 mt-1 w-48 rounded-lg border border-gray-200 bg-white py-1 shadow-lg">
           <button
             onClick={() => { onCategoryChange(null); setIsOpen(false); }}
-            className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-zinc-500 hover:bg-zinc-50"
+            className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-gray-500 hover:bg-gray-50"
           >
-            <span className="h-2 w-2 rounded-full bg-zinc-300" />
+            <span className="h-2 w-2 rounded-full bg-gray-300" />
             Uncategorized
           </button>
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => { onCategoryChange(cat.id); setIsOpen(false); }}
-              className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-zinc-50 ${
-                category?.id === cat.id ? "bg-zinc-50 font-medium" : "text-zinc-700"
+              className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-gray-50 ${
+                category?.id === cat.id ? "bg-gray-50 font-medium" : "text-gray-700"
               }`}
             >
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: cat.color }} />

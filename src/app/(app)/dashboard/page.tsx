@@ -99,53 +99,44 @@ export default function DashboardPage() {
   if (!data) return null;
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-zinc-900">Dashboard</h1>
+    <div>
+      <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dashboard</h1>
 
-      {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
-        <Card padding="sm">
-          <div className="p-2">
-            <p className="text-sm text-zinc-500">Spent this month</p>
-            <p className="mt-1 text-2xl font-bold text-red-600">
-              ${data.totalExpenses.toFixed(2)}
-            </p>
-          </div>
-        </Card>
-        <Card padding="sm">
-          <div className="p-2">
-            <p className="text-sm text-zinc-500">Income this month</p>
-            <p className="mt-1 text-2xl font-bold text-emerald-600">
-              ${data.totalIncome.toFixed(2)}
-            </p>
-          </div>
-        </Card>
-        <Card padding="sm">
-          <div className="p-2">
-            <p className="text-sm text-zinc-500">Net</p>
-            <p className={`mt-1 text-2xl font-bold ${data.net >= 0 ? "text-emerald-600" : "text-red-600"}`}>
-              {data.net >= 0 ? "+" : "-"}${Math.abs(data.net).toFixed(2)}
-            </p>
-          </div>
-        </Card>
+      {/* Stats bar - horizontal like Investopedia ticker */}
+      <div className="mt-6 flex items-center gap-8 border-b border-gray-200 pb-5">
+        <div>
+          <p className="text-xs uppercase tracking-wide text-gray-500">Spent</p>
+          <p className="mt-1 text-xl font-bold text-gray-900 tabular-nums">${data.totalExpenses.toFixed(2)}</p>
+        </div>
+        <div className="h-8 w-px bg-gray-200" />
+        <div>
+          <p className="text-xs uppercase tracking-wide text-gray-500">Income</p>
+          <p className="mt-1 text-xl font-bold text-gray-900 tabular-nums">${data.totalIncome.toFixed(2)}</p>
+        </div>
+        <div className="h-8 w-px bg-gray-200" />
+        <div>
+          <p className="text-xs uppercase tracking-wide text-gray-500">Net</p>
+          <p className={`mt-1 text-xl font-bold tabular-nums ${data.net >= 0 ? "text-green-600" : "text-red-600"}`}>
+            {data.net >= 0 ? "+" : "-"}${Math.abs(data.net).toFixed(2)}
+          </p>
+        </div>
       </div>
 
       {/* Alerts */}
       {data.alerts.length > 0 ? (
-        <div className="space-y-3">
-          <h2 className="text-lg font-semibold text-zinc-900">Alerts</h2>
+        <div className="mt-6">
           {data.alerts.map((alert) => (
             <div
               key={alert.id}
-              className={`flex items-start justify-between rounded-lg border p-4 ${alertColors[alert.type] ?? "border-zinc-200 bg-zinc-50"}`}
+              className="flex items-start justify-between border-b border-gray-100 py-3"
             >
               <div>
-                <p className="font-medium text-zinc-900">{alert.title}</p>
-                <p className="mt-1 text-sm text-zinc-600">{alert.message}</p>
+                <p className="text-sm font-semibold text-gray-900">{alert.title}</p>
+                <p className="mt-0.5 text-sm text-gray-500">{alert.message}</p>
               </div>
               <button
                 onClick={() => dismissAlert(alert.id)}
-                className="ml-4 shrink-0 rounded p-1 text-zinc-400 hover:text-zinc-600"
+                className="ml-4 shrink-0 text-gray-400 hover:text-gray-600"
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -156,106 +147,98 @@ export default function DashboardPage() {
         </div>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-6">
-        {/* Budget Overview */}
-        <div className="space-y-3">
+      {/* Main content: magazine layout */}
+      <div className="mt-8 grid grid-cols-3 gap-8">
+        {/* Left column - Recent Transactions (takes 2 cols) */}
+        <div className="col-span-2">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-zinc-900">Budgets</h2>
-            <Link href="/budgets" className="text-sm text-emerald-600 hover:text-emerald-700">
-              View all
+            <h2 className="text-lg font-bold text-gray-900">
+              <span className="border-b-2 border-[#0d6efd] pb-1">Recent Transactions</span>
+            </h2>
+            <Link href="/transactions" className="text-sm text-[#0d6efd] hover:underline">
+              View all &rarr;
             </Link>
           </div>
-          {data.budgets.length > 0 ? (
-            <Card padding="sm">
-              <div className="divide-y divide-zinc-100">
-                {data.budgets.map((budget) => {
-                  const percentage = Math.min((budget.spent / budget.monthlyLimit) * 100, 100);
-                  return (
-                    <div key={budget.id} className="flex items-center gap-3 px-2 py-3">
-                      <span
-                        className="h-3 w-3 shrink-0 rounded-full"
-                        style={{ backgroundColor: budget.category.color }}
-                      />
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-baseline justify-between text-sm">
-                          <span className="text-zinc-900">{budget.category.name}</span>
-                          <span className="font-mono text-zinc-500">
-                            ${budget.spent.toFixed(0)} / ${budget.monthlyLimit.toFixed(0)}
-                          </span>
-                        </div>
-                        <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-zinc-100">
-                          <div
-                            className={`h-full rounded-full ${
-                              percentage >= 100 ? "bg-red-500" : percentage >= 80 ? "bg-orange-500" : "bg-emerald-500"
-                            }`}
-                            style={{ width: `${percentage}%` }}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </Card>
+
+          {data.recentTransactions.length > 0 ? (
+            <div className="mt-4">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200">
+                    <th className="pb-2 text-left text-xs uppercase tracking-wide text-gray-500 font-medium">Date</th>
+                    <th className="pb-2 text-left text-xs uppercase tracking-wide text-gray-500 font-medium">Description</th>
+                    <th className="pb-2 text-right text-xs uppercase tracking-wide text-gray-500 font-medium">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.recentTransactions.map((tx) => (
+                    <tr key={tx.id} className="border-b border-gray-100">
+                      <td className="py-3 text-gray-500 whitespace-nowrap">
+                        {new Date(tx.date).toLocaleDateString("en-CA")}
+                      </td>
+                      <td className="py-3 text-gray-900">{tx.description}</td>
+                      <td className={`py-3 text-right font-mono ${
+                        Number(tx.amount) < 0 ? "text-red-600" : "text-green-600"
+                      }`}>
+                        {Number(tx.amount) < 0 ? "-" : "+"}${Math.abs(Number(tx.amount)).toFixed(2)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : (
-            <Card>
-              <p className="text-center text-sm text-zinc-500">No budgets set.</p>
-              <div className="mt-2 text-center">
-                <Link href="/budgets" className="text-sm text-emerald-600 hover:text-emerald-700">
-                  Set a budget
-                </Link>
-              </div>
-            </Card>
+            <div className="mt-4 py-12 text-center border border-gray-200 rounded">
+              <p className="text-gray-500">No transactions yet.</p>
+              <Link href="/import" className="mt-2 inline-block text-sm text-[#0d6efd] hover:underline">
+                Import your first CSV &rarr;
+              </Link>
+            </div>
           )}
         </div>
 
-        {/* Recent Transactions */}
-        <div className="space-y-3">
+        {/* Right sidebar - Budgets */}
+        <div>
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-zinc-900">Recent Transactions</h2>
-            <Link href="/transactions" className="text-sm text-emerald-600 hover:text-emerald-700">
-              View all
+            <h2 className="text-lg font-bold text-gray-900">
+              <span className="border-b-2 border-[#0d6efd] pb-1">Budgets</span>
+            </h2>
+            <Link href="/budgets" className="text-sm text-[#0d6efd] hover:underline">
+              View all &rarr;
             </Link>
           </div>
-          {data.recentTransactions.length > 0 ? (
-            <Card padding="sm">
-              <div className="divide-y divide-zinc-100">
-                {data.recentTransactions.map((tx) => (
-                  <div key={tx.id} className="flex items-center justify-between px-2 py-2.5">
-                    <div className="flex items-center gap-3 min-w-0">
-                      {tx.category ? (
-                        <span
-                          className="h-2 w-2 shrink-0 rounded-full"
-                          style={{ backgroundColor: tx.category.color }}
-                        />
-                      ) : (
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-zinc-300" />
-                      )}
-                      <div className="min-w-0">
-                        <p className="truncate text-sm text-zinc-900">{tx.description}</p>
-                        <p className="text-xs text-zinc-500">
-                          {new Date(tx.date).toLocaleDateString("en-CA")}
-                        </p>
-                      </div>
+
+          {data.budgets.length > 0 ? (
+            <div className="mt-4 space-y-4">
+              {data.budgets.map((budget) => {
+                const percentage = Math.min((budget.spent / budget.monthlyLimit) * 100, 100);
+                return (
+                  <div key={budget.id} className="border-b border-gray-100 pb-4">
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-sm font-semibold text-gray-900">{budget.category.name}</span>
+                      <span className="text-xs text-gray-500">
+                        ${budget.spent.toFixed(0)} / ${budget.monthlyLimit.toFixed(0)}
+                      </span>
                     </div>
-                    <span className={`shrink-0 font-mono text-sm ${
-                      Number(tx.amount) < 0 ? "text-red-600" : "text-emerald-600"
-                    }`}>
-                      {Number(tx.amount) < 0 ? "-" : "+"}${Math.abs(Number(tx.amount)).toFixed(2)}
-                    </span>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100">
+                      <div
+                        className={`h-full rounded-full ${
+                          percentage >= 100 ? "bg-red-500" : percentage >= 80 ? "bg-orange-500" : "bg-[#0d6efd]"
+                        }`}
+                        style={{ width: `${percentage}%` }}
+                      />
+                    </div>
                   </div>
-                ))}
-              </div>
-            </Card>
+                );
+              })}
+            </div>
           ) : (
-            <Card>
-              <p className="text-center text-sm text-zinc-500">No transactions yet.</p>
-              <div className="mt-2 text-center">
-                <Link href="/import" className="text-sm text-emerald-600 hover:text-emerald-700">
-                  Import CSV
-                </Link>
-              </div>
-            </Card>
+            <div className="mt-4 py-8 text-center">
+              <p className="text-sm text-gray-500">No budgets set.</p>
+              <Link href="/budgets" className="mt-1 inline-block text-sm text-[#0d6efd] hover:underline">
+                Set a budget &rarr;
+              </Link>
+            </div>
           )}
         </div>
       </div>

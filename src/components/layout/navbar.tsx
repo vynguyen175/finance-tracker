@@ -7,20 +7,17 @@ export function Navbar() {
   const { data: session } = useSession();
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-zinc-200 bg-white px-6">
-      <div />
-
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-end border-b border-gray-200 bg-white px-6">
       <div className="flex items-center gap-4">
         {session?.user ? (
           <>
-            <span className="text-sm text-zinc-600">{session.user.name}</span>
-            <Button
-              variant="ghost"
-              size="sm"
+            <span className="text-sm text-gray-600">{session.user.name}</span>
+            <button
               onClick={() => signOut({ callbackUrl: "/" })}
+              className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
             >
               Log out
-            </Button>
+            </button>
           </>
         ) : null}
       </div>

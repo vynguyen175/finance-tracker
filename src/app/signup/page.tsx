@@ -76,11 +76,11 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-md">
+    <div className="flex min-h-screen items-center justify-center px-4 bg-white">
+      <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <h1 className="text-2xl font-bold text-zinc-900">Create your account</h1>
-          <p className="mt-2 text-sm text-zinc-600">
+          <h1 className="text-2xl font-bold text-gray-900">Create your account</h1>
+          <p className="mt-2 text-sm text-gray-500">
             Start tracking your finances in minutes
           </p>
         </div>
@@ -135,9 +135,9 @@ export default function SignupPage() {
           </form>
         </Card>
 
-        <p className="mt-6 text-center text-sm text-zinc-600">
+        <p className="mt-6 text-center text-sm text-gray-500">
           Already have an account?{" "}
-          <Link href="/login" className="font-medium text-emerald-600 hover:text-emerald-700">
+          <Link href="/login" className="font-medium text-[#0d6efd] hover:underline">
             Log in
           </Link>
         </p>
