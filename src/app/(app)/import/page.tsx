@@ -7,6 +7,8 @@ import { FileUpload } from "@/components/import/file-upload";
 import { PreviewTable } from "@/components/import/preview-table";
 import { ImportHistory } from "@/components/import/import-history";
 import { parseTdCsv, ParsedTransaction, ParseError } from "@/lib/csv-parser";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { useToast } from "@/components/ui/toast";
 
 type ImportStep = "upload" | "preview" | "categorized" | "done";
 
@@ -30,8 +32,12 @@ interface ImportLogEntry {
 }
 
 export default function ImportPage() {
+  const { toast } = useToast();
   const [step, setStep] = useState<ImportStep>("upload");
   const [filename, setFilename] = useState("");
+  const [deleteImportId, setDeleteImportId] = useState<string | null>(null);
+  const [showDeleteAll, setShowDeleteAll] = useState(false);
+  const [deleteAllConfirm, setDeleteAllConfirm] = useState("");
   const [transactions, setTransactions] = useState<ParsedTransaction[]>([]);
   const [errors, setErrors] = useState<ParseError[]>([]);
   const [duplicateIndices, setDuplicateIndices] = useState<Set<number>>(new Set());
@@ -260,7 +266,90 @@ export default function ImportPage() {
         ) : null}
       </Card>
 
-      <ImportHistory logs={history} />
+      <ImportHistory
+        logs={history}
+        onDelete={(id) => setDeleteImportId(id)}
+        onDeleteAll={() => setShowDeleteAll(true)}
+      />
+
+      <ConfirmDialog
+        isOpen={deleteImportId !== null}
+        title="Delete this import?"
+        message="This will permanently delete this import and all its transactions."
+        onConfirm={async () => {
+          if (!deleteImportId) return;
+          try {
+            const res = await fetch(`/api/import/${deleteImportId}`, { method: "DELETE" });
+            if (res.ok) {
+              toast("Import and transactions deleted");
+              fetchHistory();
+            } else {
+              toast("Failed to delete import", "error");
+            }
+          } catch {
+            toast("Something went wrong", "error");
+          } finally {
+            setDeleteImportId(null);
+          }
+        }}
+        onCancel={() => setDeleteImportId(null)}
+      />
+
+      {showDeleteAll ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div className="fixed inset-0 bg-black/40" onClick={() => { setShowDeleteAll(false); setDeleteAllConfirm(""); }} />
+          <div className="relative z-10 w-full max-w-sm rounded bg-white p-6 shadow-xl">
+            <h3 className="text-lg font-bold text-gray-900">Delete all data?</h3>
+            <p className="mt-2 text-sm text-gray-600">
+              This will permanently delete all imports, transactions, and alerts. This cannot be undone.
+            </p>
+            <div className="mt-4 space-y-3">
+              <div className="space-y-1">
+                <label className="block text-sm font-medium text-gray-700">
+                  Type <span className="font-bold">DELETE ALL</span> to confirm
+                </label>
+                <input
+                  type="text"
+                  value={deleteAllConfirm}
+                  onChange={(e) => setDeleteAllConfirm(e.target.value)}
+                  placeholder="DELETE ALL"
+                  className="block w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                />
+              </div>
+              <div className="flex justify-end gap-3">
+                <button
+                  onClick={() => { setShowDeleteAll(false); setDeleteAllConfirm(""); }}
+                  className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded hover:bg-gray-200"
+                >
+                  Cancel
+                </button>
+                <button
+                  disabled={deleteAllConfirm !== "DELETE ALL"}
+                  onClick={async () => {
+                    try {
+                      const res = await fetch("/api/import", { method: "DELETE" });
+                      if (res.ok) {
+                        toast("All data deleted");
+                        fetchHistory();
+                      } else {
+                        toast("Failed to delete", "error");
+                      }
+                    } catch {
+                      toast("Something went wrong", "error");
+                    } finally {
+                      setShowDeleteAll(false);
+                      setDeleteAllConfirm("");
+                    }
+                  }}
+                  className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Delete everything
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -25,6 +25,26 @@ export async function GET() {
   }
 }
 
+export async function DELETE() {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const userId = session.user.id;
+
+    await prisma.transaction.deleteMany({ where: { userId } });
+    await prisma.importLog.deleteMany({ where: { userId } });
+    await prisma.alert.deleteMany({ where: { userId } });
+
+    return NextResponse.json({ message: "All imports, transactions, and alerts deleted" });
+  } catch (error) {
+    console.error("Delete all error:", error);
+    return NextResponse.json({ error: "Something went wrong." }, { status: 500 });
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const session = await getServerSession(authOptions);
