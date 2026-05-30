@@ -3,6 +3,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prisma } from "./prisma";
 import { loginSchema } from "./validators";
+import { checkRateLimit, recordFailedAttempt, clearAttempts } from "./rate-limit";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -18,11 +19,17 @@ export const authOptions: NextAuthOptions = {
           return null;
         }
 
+        const { allowed, blockedFor } = checkRateLimit(parsed.data.email);
+        if (!allowed) {
+          throw new Error(`Too many login attempts. Try again in ${blockedFor} minutes.`);
+        }
+
         const user = await prisma.user.findUnique({
           where: { email: parsed.data.email },
         });
 
         if (!user) {
+          recordFailedAttempt(parsed.data.email);
           return null;
         }
 
@@ -32,8 +39,11 @@ export const authOptions: NextAuthOptions = {
         );
 
         if (!passwordMatch) {
+          recordFailedAttempt(parsed.data.email);
           return null;
         }
+
+        clearAttempts(parsed.data.email);
 
         return {
           id: user.id,

@@ -47,7 +47,11 @@ export default function LoginPage() {
       });
 
       if (result?.error) {
-        setServerError("Invalid email or password");
+        setServerError(
+          result.error.includes("Too many")
+            ? result.error
+            : "Invalid email or password"
+        );
         setIsLoading(false);
         return;
       }
