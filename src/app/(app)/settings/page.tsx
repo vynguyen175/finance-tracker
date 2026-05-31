@@ -136,7 +136,7 @@ export default function SettingsPage() {
       const data = await res.json();
 
       const header = "Date,Description,Amount,Category\n";
-      const rows = data.transactions.map((tx: any) =>
+      const rows = data.transactions.map((tx: { date: string; description: string; amount: string; category?: { name: string } }) =>
         `${new Date(tx.date).toLocaleDateString("en-CA")},"${tx.description}",${tx.amount},${tx.category?.name ?? "Uncategorized"}`
       ).join("\n");
 

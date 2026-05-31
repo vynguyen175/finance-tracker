@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Card } from "@/components/ui/card";
 import { DashboardSkeleton } from "@/components/ui/skeleton";
 
 interface Category {
@@ -43,19 +42,7 @@ interface DashboardData {
   alerts: Alert[];
 }
 
-const alertIcons: Record<string, string> = {
-  spending_spike: "trending-up",
-  new_merchant: "store",
-  budget_warning: "alert-triangle",
-  unusual_transaction: "alert-circle",
-};
 
-const alertColors: Record<string, string> = {
-  spending_spike: "border-orange-200 bg-orange-50",
-  new_merchant: "border-blue-200 bg-blue-50",
-  budget_warning: "border-red-200 bg-red-50",
-  unusual_transaction: "border-amber-200 bg-amber-50",
-};
 
 export default function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);

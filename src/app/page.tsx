@@ -116,7 +116,7 @@ export default function LandingPage() {
         <div className="mt-12 grid grid-cols-2 gap-8">
           <div className="border border-gray-200 rounded-lg p-6">
             <h3 className="text-sm font-bold text-gray-900">Smart CSV Parsing</h3>
-            <p className="mt-2 text-sm text-gray-500 leading-relaxed">Handles TD's format, cleans merchant names, removes location codes, detects duplicates.</p>
+            <p className="mt-2 text-sm text-gray-500 leading-relaxed">Handles TD&apos;s format, cleans merchant names, removes location codes, detects duplicates.</p>
           </div>
           <div className="border border-gray-200 rounded-lg p-6">
             <h3 className="text-sm font-bold text-gray-900">AI + Keyword Categorization</h3>

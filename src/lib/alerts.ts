@@ -9,7 +9,7 @@ interface NewTransaction {
 }
 
 export async function generateAlerts(userId: string, newTransactions: NewTransaction[]) {
-  const alerts: { type: string; title: string; message: string; metadata?: any }[] = [];
+  const alerts: { type: string; title: string; message: string; metadata?: Record<string, unknown> }[] = [];
 
   const now = new Date();
   const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
@@ -37,7 +37,7 @@ export async function generateAlerts(userId: string, newTransactions: NewTransac
 async function checkSpendingSpikes(
   userId: string,
   currentMonth: string,
-  alerts: { type: string; title: string; message: string; metadata?: any }[]
+  alerts: { type: string; title: string; message: string; metadata?: Record<string, unknown> }[]
 ) {
   const [year, month] = currentMonth.split("-").map(Number);
   const startOfMonth = new Date(Date.UTC(year, month - 1, 1));
@@ -100,7 +100,7 @@ async function checkSpendingSpikes(
 async function checkNewMerchants(
   userId: string,
   newTransactions: NewTransaction[],
-  alerts: { type: string; title: string; message: string; metadata?: any }[]
+  alerts: { type: string; title: string; message: string; metadata?: Record<string, unknown> }[]
 ) {
   const existingDescriptions = await prisma.transaction.findMany({
     where: { userId },
@@ -130,7 +130,7 @@ async function checkBudgetWarnings(
   userId: string,
   currentMonth: string,
   now: Date,
-  alerts: { type: string; title: string; message: string; metadata?: any }[]
+  alerts: { type: string; title: string; message: string; metadata?: Record<string, unknown> }[]
 ) {
   const [year, month] = currentMonth.split("-").map(Number);
   const startOfMonth = new Date(Date.UTC(year, month - 1, 1));
@@ -174,7 +174,7 @@ async function checkBudgetWarnings(
 function checkUnusualTransactions(
   _userId: string,
   newTransactions: NewTransaction[],
-  alerts: { type: string; title: string; message: string; metadata?: any }[]
+  alerts: { type: string; title: string; message: string; metadata?: Record<string, unknown> }[]
 ) {
   const merchantTotals = new Map<string, number[]>();
 

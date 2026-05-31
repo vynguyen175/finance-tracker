@@ -32,6 +32,7 @@ export function SearchFilters({ categories, onFiltersChange }: SearchFiltersProp
       onFiltersChange({ search, category, dateFrom, dateTo });
     }, 300);
     return () => clearTimeout(timer);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search, category, dateFrom, dateTo]);
 
   return (

@@ -25,6 +25,7 @@ export async function GET(request: Request) {
     const { page, search, category, dateFrom, dateTo, minAmount, maxAmount, sortBy, sortOrder } = parsed.data;
     const userId = session.user.id;
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const where: any = { userId };
 
     if (search) {
@@ -50,6 +51,7 @@ export async function GET(request: Request) {
       if (maxAmount !== undefined) where.amount.lte = maxAmount;
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let orderBy: any;
     if (sortBy === "category") {
       orderBy = { category: { name: sortOrder } };
