@@ -12,7 +12,7 @@ Personal finance tracker for Canadian banks. Import TD CSV statements, auto-cate
 
 **AI Categorization** - Transactions are categorized using keyword matching with 100+ Canadian merchants mapped. Claude API integration is built in for ambiguous cases (activates when API key is provided). Users review and override categories before confirming import.
 
-**Budget Tracking** - Set monthly spending limits per category. Progress bars change color as spending approaches the limit (blue under 50%, yellow at 50-80%, orange at 80-100%, red over budget). Month-to-month navigation.
+**Budget Tracking** - Set monthly spending limits per category. Progress bars change color as spending approaches the limit. Month-to-month navigation.
 
 ![Budgets](public/screenshots/budgets.png)
 
@@ -66,8 +66,8 @@ Personal finance tracker for Canadian banks. Import TD CSV statements, auto-cate
 ## Running Locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/cashflow.git
-cd cashflow
+git clone https://github.com/vynguyen175/finance-tracker.git
+cd finance-tracker
 npm install
 ```
 
