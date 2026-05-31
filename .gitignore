@@ -1,7 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# internal planning docs
-docs/plans/full-roadmap.md
+# internal docs
+docs/plans/
+docs/DESIGN-SPEC.md
 
 # dependencies
 /node_modules
