@@ -9,6 +9,7 @@ import { Pagination } from "@/components/transactions/pagination";
 import { SearchFilters } from "@/components/transactions/search-filters";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useToast } from "@/components/ui/toast";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
 interface Category {
   id: string;
@@ -194,9 +195,7 @@ export default function TransactionsPage() {
 
       <Card padding="sm">
         {isLoading ? (
-          <div className="flex items-center justify-center py-12">
-            <span className="h-6 w-6 animate-spin rounded-full border-2 border-[#0d6efd] border-t-transparent" />
-          </div>
+          <LoadingDots />
         ) : data && data.transactions.length > 0 ? (
           <>
             <div className="overflow-x-auto">

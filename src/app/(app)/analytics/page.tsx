@@ -7,6 +7,7 @@ import {
   BarChart, Bar,
 } from "recharts";
 import { Card } from "@/components/ui/card";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
 interface SpendingMonth {
   month: string;
@@ -89,9 +90,7 @@ export default function AnalyticsPage() {
     return (
       <div className="space-y-6">
         <h1 className="page-title">Analytics</h1>
-        <div className="flex items-center justify-center py-12">
-          <span className="h-6 w-6 animate-spin rounded-full border-2 border-[#0d6efd] border-t-transparent" />
-        </div>
+        <LoadingDots />
       </div>
     );
   }

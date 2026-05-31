@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { LoadingDots } from "@/components/ui/loading-dots";
 
 interface Category {
   id: string;
@@ -175,9 +176,7 @@ export default function BudgetsPage() {
       </div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center py-12">
-          <span className="h-6 w-6 animate-spin rounded-full border-2 border-[#0d6efd] border-t-transparent" />
-        </div>
+        <LoadingDots />
       ) : (
         <>
           {budgets.length > 0 ? (
