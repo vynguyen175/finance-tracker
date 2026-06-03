@@ -15,29 +15,28 @@ export async function detectRecurring(userId: string): Promise<RecurringTransact
     select: { description: true, amount: true, date: true },
   });
 
-  const grouped = new Map<string, { amount: number; dates: Date[] }[]>();
+  const grouped: Record<string, { amounts: number[]; dates: Date[] }> = {};
 
-  for (const tx of transactions) {
+  for (let i = 0; i < transactions.length; i++) {
+    const tx = transactions[i];
     const key = tx.description.toLowerCase();
-    if (!grouped.has(key)) grouped.set(key, []);
-    grouped.get(key)!.push({
-      amount: Math.abs(Number(tx.amount)),
-      dates: [tx.date],
-    });
-  }
-
-  const merged = new Map<string, { amounts: number[]; dates: Date[] }>();
-  for (const [key, entries] of grouped) {
-    merged.set(key, {
-      amounts: entries.map((e) => e.amount),
-      dates: entries.flatMap((e) => e.dates).sort((a, b) => a.getTime() - b.getTime()),
-    });
+    if (!grouped[key]) {
+      grouped[key] = { amounts: [], dates: [] };
+    }
+    grouped[key].amounts.push(Math.abs(Number(tx.amount)));
+    grouped[key].dates.push(tx.date);
   }
 
   const recurring: RecurringTransaction[] = [];
+  const keys = Object.keys(grouped);
 
-  for (const [description, data] of merged) {
+  for (let k = 0; k < keys.length; k++) {
+    const description = keys[k];
+    const data = grouped[description];
+
     if (data.dates.length < 3) continue;
+
+    data.dates.sort((a, b) => a.getTime() - b.getTime());
 
     const gaps: number[] = [];
     for (let i = 1; i < data.dates.length; i++) {
@@ -46,16 +45,14 @@ export async function detectRecurring(userId: string): Promise<RecurringTransact
     }
 
     const avgGap = gaps.reduce((a, b) => a + b, 0) / gaps.length;
-    const consistency = gaps.filter((g) => Math.abs(g - avgGap) < avgGap * 0.3).length / gaps.length;
-
-    if (consistency < 0.6) continue;
+    const consistentGaps = gaps.filter((g) => Math.abs(g - avgGap) < avgGap * 0.3).length;
+    if (consistentGaps / gaps.length < 0.6) continue;
 
     const avgAmount = data.amounts.reduce((a, b) => a + b, 0) / data.amounts.length;
-    const amountConsistency = data.amounts.filter(
+    const consistentAmounts = data.amounts.filter(
       (a) => Math.abs(a - avgAmount) < avgAmount * 0.1
-    ).length / data.amounts.length;
-
-    if (amountConsistency < 0.6) continue;
+    ).length;
+    if (consistentAmounts / data.amounts.length < 0.6) continue;
 
     let frequency: "weekly" | "biweekly" | "monthly";
     if (avgGap <= 10) frequency = "weekly";
