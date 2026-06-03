@@ -22,7 +22,7 @@ export function Sidebar() {
       {/* Mobile hamburger */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-4 left-4 z-50 rounded p-2 text-gray-600 hover:bg-gray-100 md:hidden"
+        className="fixed top-4 left-4 z-50 rounded p-2 text-gray-600 dark:text-dark-muted hover:bg-gray-100 dark:hover:bg-dark-surface bg-white dark:bg-dark-surface md:hidden"
       >
         {isOpen ? (
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -41,11 +41,11 @@ export function Sidebar() {
       ) : null}
 
       {/* Sidebar */}
-      <aside className={`fixed left-0 top-0 z-40 flex h-screen w-60 flex-col border-r border-gray-200 bg-white transition-transform duration-200 ${
+      <aside className={`fixed left-0 top-0 z-40 flex h-screen w-60 flex-col border-r border-gray-200 dark:border-dark-border bg-white dark:bg-dark-surface transition-transform duration-200 ${
         isOpen ? "translate-x-0" : "-translate-x-full"
       } md:translate-x-0`}>
-        <div className="flex h-16 items-center px-6 border-b border-gray-200">
-          <Link href="/dashboard" className="text-xl font-bold text-gray-900 tracking-tight">
+        <div className="flex h-16 items-center px-6 border-b border-gray-200 dark:border-dark-border">
+          <Link href="/dashboard" className="text-xl font-bold text-gray-900 dark:text-dark-text tracking-tight">
             CashFlow
           </Link>
         </div>
@@ -60,8 +60,8 @@ export function Sidebar() {
                 onClick={() => setIsOpen(false)}
                 className={`flex items-center rounded px-3 py-2 text-sm transition-colors ${
                   isActive
-                    ? "bg-gray-100 text-gray-900 font-semibold"
-                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                    ? "bg-gray-100 dark:bg-dark-bg text-gray-900 dark:text-dark-text font-semibold"
+                    : "text-gray-600 dark:text-dark-muted hover:text-gray-900 dark:hover:text-dark-text hover:bg-gray-50 dark:hover:bg-dark-bg"
                 }`}
               >
                 {item.label}

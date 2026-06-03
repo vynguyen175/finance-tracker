@@ -104,18 +104,18 @@ export default function AnalyticsPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMonth(shiftMonth(month, -1))}
-            className="rounded-lg p-2 text-gray-600 hover:bg-gray-100"
+            className="rounded-lg p-2 text-gray-600 dark:text-dark-muted hover:bg-gray-100 dark:hover:bg-dark-surface dark:bg-dark-bg"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
             </svg>
           </button>
-          <span className="text-sm font-medium text-gray-700 w-40 text-center">
+          <span className="text-sm font-medium text-gray-700 dark:text-dark-muted w-40 text-center">
             {formatMonth(month)}
           </span>
           <button
             onClick={() => setMonth(shiftMonth(month, 1))}
-            className="rounded-lg p-2 text-gray-600 hover:bg-gray-100"
+            className="rounded-lg p-2 text-gray-600 dark:text-dark-muted hover:bg-gray-100 dark:hover:bg-dark-surface dark:bg-dark-bg"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -126,7 +126,7 @@ export default function AnalyticsPage() {
 
       {/* Spending Over Time */}
       <Card>
-        <h2 className="mb-4 text-lg font-semibold text-gray-900">Spending Over Time</h2>
+        <h2 className="mb-4 text-lg font-semibold text-gray-900 dark:text-dark-text">Spending Over Time</h2>
         {data.spendingOverTime.some((d) => d.total > 0) ? (
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={data.spendingOverTime}>
@@ -154,14 +154,14 @@ export default function AnalyticsPage() {
             </LineChart>
           </ResponsiveContainer>
         ) : (
-          <p className="py-12 text-center text-sm text-gray-500">No spending data yet.</p>
+          <p className="py-12 text-center text-sm text-gray-500 dark:text-dark-muted">No spending data yet.</p>
         )}
       </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Category Breakdown */}
         <Card>
-          <h2 className="mb-4 text-lg font-semibold text-gray-900">Category Breakdown</h2>
+          <h2 className="mb-4 text-lg font-semibold text-gray-900 dark:text-dark-text">Category Breakdown</h2>
           {data.categoryBreakdown.length > 0 ? (
             <div className="flex items-center gap-6">
               <ResponsiveContainer width="50%" height={220}>
@@ -188,21 +188,21 @@ export default function AnalyticsPage() {
                   <div key={cat.name} className="flex items-center justify-between text-sm">
                     <div className="flex items-center gap-2">
                       <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: cat.color }} />
-                      <span className="text-gray-700">{cat.name}</span>
+                      <span className="text-gray-700 dark:text-dark-muted">{cat.name}</span>
                     </div>
-                    <span className="font-mono text-gray-900">${cat.amount.toFixed(0)}</span>
+                    <span className="font-mono text-gray-900 dark:text-dark-text">${cat.amount.toFixed(0)}</span>
                   </div>
                 ))}
               </div>
             </div>
           ) : (
-            <p className="py-12 text-center text-sm text-gray-500">No data for this month.</p>
+            <p className="py-12 text-center text-sm text-gray-500 dark:text-dark-muted">No data for this month.</p>
           )}
         </Card>
 
         {/* Month vs Month */}
         <Card>
-          <h2 className="mb-4 text-lg font-semibold text-gray-900">vs Previous Month</h2>
+          <h2 className="mb-4 text-lg font-semibold text-gray-900 dark:text-dark-text">vs Previous Month</h2>
           {data.monthComparison.length > 0 ? (
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={data.monthComparison} layout="vertical">
@@ -215,14 +215,14 @@ export default function AnalyticsPage() {
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <p className="py-12 text-center text-sm text-gray-500">No data for comparison.</p>
+            <p className="py-12 text-center text-sm text-gray-500 dark:text-dark-muted">No data for comparison.</p>
           )}
         </Card>
       </div>
 
       {/* Top Merchants */}
       <Card>
-        <h2 className="mb-4 text-lg font-semibold text-gray-900">Top Merchants</h2>
+        <h2 className="mb-4 text-lg font-semibold text-gray-900 dark:text-dark-text">Top Merchants</h2>
         {data.topMerchants.length > 0 ? (
           <ResponsiveContainer width="100%" height={Math.max(200, data.topMerchants.length * 40)}>
             <BarChart data={data.topMerchants} layout="vertical">
@@ -234,7 +234,7 @@ export default function AnalyticsPage() {
             </BarChart>
           </ResponsiveContainer>
         ) : (
-          <p className="py-12 text-center text-sm text-gray-500">No merchant data yet.</p>
+          <p className="py-12 text-center text-sm text-gray-500 dark:text-dark-muted">No merchant data yet.</p>
         )}
       </Card>
     </div>

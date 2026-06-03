@@ -33,14 +33,14 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
       <button
         onClick={() => onPageChange(page - 1)}
         disabled={page === 1}
-        className="rounded-lg px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="rounded-lg px-3 py-1.5 text-sm text-gray-600 dark:text-dark-muted hover:bg-gray-100 dark:hover:bg-dark-surface dark:bg-dark-bg disabled:opacity-50 disabled:cursor-not-allowed"
       >
         Previous
       </button>
 
       {getPageNumbers().map((p, i) =>
         p === "..." ? (
-          <span key={`dots-${i}`} className="px-2 text-sm text-gray-400">...</span>
+          <span key={`dots-${i}`} className="px-2 text-sm text-gray-400 dark:text-dark-muted">...</span>
         ) : (
           <button
             key={p}
@@ -48,7 +48,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
             className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
               p === page
                 ? "bg-[#0d6efd] text-white"
-                : "text-gray-600 hover:bg-gray-100"
+                : "text-gray-600 dark:text-dark-muted hover:bg-gray-100 dark:hover:bg-dark-surface dark:bg-dark-bg"
             }`}
           >
             {p}
@@ -59,7 +59,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
       <button
         onClick={() => onPageChange(page + 1)}
         disabled={page === totalPages}
-        className="rounded-lg px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="rounded-lg px-3 py-1.5 text-sm text-gray-600 dark:text-dark-muted hover:bg-gray-100 dark:hover:bg-dark-surface dark:bg-dark-bg disabled:opacity-50 disabled:cursor-not-allowed"
       >
         Next
       </button>

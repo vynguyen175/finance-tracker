@@ -15,7 +15,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
     return (
       <div className="space-y-1">
-        <label htmlFor={inputId} className="block text-sm font-medium text-gray-700">
+        <label htmlFor={inputId} className="block text-sm font-medium text-gray-700 dark:text-dark-muted">
           {label}
         </label>
         <div className="relative">
@@ -23,7 +23,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             type={isPassword && showPassword ? "text" : type}
-            className={`block w-full rounded border bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+            className={`block w-full rounded border bg-white dark:bg-dark-surface px-3 py-2 text-sm text-gray-900 dark:text-dark-text placeholder-gray-400 dark:placeholder-dark-muted focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
               isPassword ? "pr-10" : ""
             } ${
               error

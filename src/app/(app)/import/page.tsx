@@ -176,7 +176,7 @@ export default function ImportPage() {
         {step === "preview" ? (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-gray-900">
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-dark-text">
                 Preview: {filename}
               </h2>
               <div className="flex gap-2">
@@ -215,10 +215,10 @@ export default function ImportPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-semibold text-gray-900">
+                <h2 className="text-lg font-semibold text-gray-900 dark:text-dark-text">
                   Review Categories: {filename}
                 </h2>
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-gray-500 dark:text-dark-muted">
                   Categorized using {usedAI ? "AI" : "keyword matching"}. Review before importing.
                 </p>
               </div>
@@ -256,8 +256,8 @@ export default function ImportPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h2 className="text-lg font-semibold text-gray-900">Import Complete</h2>
-            <p className="text-sm text-gray-600">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-dark-text">Import Complete</h2>
+            <p className="text-sm text-gray-600 dark:text-dark-muted">
               {result.imported} transactions imported
               {result.skipped > 0 ? `, ${result.skipped} duplicates skipped` : ""}
             </p>
@@ -298,14 +298,14 @@ export default function ImportPage() {
       {showDeleteAll ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div className="fixed inset-0 bg-black/40" onClick={() => { setShowDeleteAll(false); setDeleteAllConfirm(""); }} />
-          <div className="relative z-10 w-full max-w-sm rounded bg-white p-6 shadow-xl">
-            <h3 className="text-lg font-bold text-gray-900">Delete all data?</h3>
-            <p className="mt-2 text-sm text-gray-600">
+          <div className="relative z-10 w-full max-w-sm rounded bg-white dark:bg-dark-surface p-6 shadow-xl">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-dark-text">Delete all data?</h3>
+            <p className="mt-2 text-sm text-gray-600 dark:text-dark-muted">
               This will permanently delete all imports, transactions, and alerts. This cannot be undone.
             </p>
             <div className="mt-4 space-y-3">
               <div className="space-y-1">
-                <label className="block text-sm font-medium text-gray-700">
+                <label className="block text-sm font-medium text-gray-700 dark:text-dark-muted">
                   Type <span className="font-bold">DELETE ALL</span> to confirm
                 </label>
                 <input
@@ -313,13 +313,13 @@ export default function ImportPage() {
                   value={deleteAllConfirm}
                   onChange={(e) => setDeleteAllConfirm(e.target.value)}
                   placeholder="DELETE ALL"
-                  className="block w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                  className="block w-full rounded border border-gray-300 dark:border-dark-border bg-white dark:bg-dark-surface text-gray-900 dark:text-dark-text px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
                 />
               </div>
               <div className="flex justify-end gap-3">
                 <button
                   onClick={() => { setShowDeleteAll(false); setDeleteAllConfirm(""); }}
-                  className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded hover:bg-gray-200"
+                  className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-dark-muted bg-gray-100 dark:bg-dark-bg rounded hover:bg-gray-200 dark:bg-dark-border"
                 >
                   Cancel
                 </button>

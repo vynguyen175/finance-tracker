@@ -13,8 +13,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary: "bg-[#0d6efd] text-white hover:bg-[#0b5ed7] focus-visible:ring-blue-500",
-      secondary: "bg-gray-100 text-gray-700 hover:bg-gray-200 focus-visible:ring-gray-400 border border-gray-300",
-      ghost: "text-gray-600 hover:bg-gray-100 focus-visible:ring-gray-400",
+      secondary: "bg-gray-100 dark:bg-dark-bg text-gray-700 dark:text-dark-muted hover:bg-gray-200 dark:hover:bg-dark-border focus-visible:ring-gray-400 border border-gray-300 dark:border-dark-border",
+      ghost: "text-gray-600 dark:text-dark-muted hover:bg-gray-100 dark:hover:bg-dark-bg focus-visible:ring-gray-400",
     };
 
     const sizes = {

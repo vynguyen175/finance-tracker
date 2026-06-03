@@ -87,22 +87,22 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dashboard</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-dark-text tracking-tight">Dashboard</h1>
 
       {/* Stats bar - horizontal like Investopedia ticker */}
-      <div className="mt-6 flex flex-wrap items-center gap-6 md:gap-8 border-b border-gray-200 pb-5">
+      <div className="mt-6 flex flex-wrap items-center gap-6 md:gap-8 border-b border-gray-200 dark:border-dark-border pb-5">
         <div>
-          <p className="text-xs uppercase tracking-wide text-gray-500">Spent</p>
-          <p className="mt-1 text-xl font-bold text-gray-900 tabular-nums">${data.totalExpenses.toFixed(2)}</p>
+          <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-dark-muted">Spent</p>
+          <p className="mt-1 text-xl font-bold text-gray-900 dark:text-dark-text tabular-nums">${data.totalExpenses.toFixed(2)}</p>
         </div>
-        <div className="h-8 w-px bg-gray-200" />
+        <div className="h-8 w-px bg-gray-200 dark:bg-dark-border" />
         <div>
-          <p className="text-xs uppercase tracking-wide text-gray-500">Income</p>
-          <p className="mt-1 text-xl font-bold text-gray-900 tabular-nums">${data.totalIncome.toFixed(2)}</p>
+          <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-dark-muted">Income</p>
+          <p className="mt-1 text-xl font-bold text-gray-900 dark:text-dark-text tabular-nums">${data.totalIncome.toFixed(2)}</p>
         </div>
-        <div className="h-8 w-px bg-gray-200" />
+        <div className="h-8 w-px bg-gray-200 dark:bg-dark-border" />
         <div>
-          <p className="text-xs uppercase tracking-wide text-gray-500">Net</p>
+          <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-dark-muted">Net</p>
           <p className={`mt-1 text-xl font-bold tabular-nums ${data.net >= 0 ? "text-green-600" : "text-red-600"}`}>
             {data.net >= 0 ? "+" : "-"}${Math.abs(data.net).toFixed(2)}
           </p>
@@ -115,15 +115,15 @@ export default function DashboardPage() {
           {data.alerts.map((alert) => (
             <div
               key={alert.id}
-              className="flex items-start justify-between border-b border-gray-100 py-3"
+              className="flex items-start justify-between border-b border-gray-100 dark:border-dark-border py-3"
             >
               <div>
-                <p className="text-sm font-semibold text-gray-900">{alert.title}</p>
-                <p className="mt-0.5 text-sm text-gray-500">{alert.message}</p>
+                <p className="text-sm font-semibold text-gray-900 dark:text-dark-text">{alert.title}</p>
+                <p className="mt-0.5 text-sm text-gray-500 dark:text-dark-muted">{alert.message}</p>
               </div>
               <button
                 onClick={() => dismissAlert(alert.id)}
-                className="ml-4 shrink-0 text-gray-400 hover:text-gray-600"
+                className="ml-4 shrink-0 text-gray-400 dark:text-dark-muted hover:text-gray-600 dark:text-dark-muted"
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -139,7 +139,7 @@ export default function DashboardPage() {
         {/* Left column - Recent Transactions (takes 2 cols) */}
         <div className="md:col-span-2">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-gray-900">
+            <h2 className="text-lg font-bold text-gray-900 dark:text-dark-text">
               <span className="border-b-2 border-[#0d6efd] pb-1">Recent Transactions</span>
             </h2>
             <Link href="/transactions" className="text-sm text-[#0d6efd] hover:underline">
@@ -151,19 +151,19 @@ export default function DashboardPage() {
             <div className="mt-4">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-200">
-                    <th className="pb-2 text-left text-xs uppercase tracking-wide text-gray-500 font-medium">Date</th>
-                    <th className="pb-2 text-left text-xs uppercase tracking-wide text-gray-500 font-medium">Description</th>
-                    <th className="pb-2 text-right text-xs uppercase tracking-wide text-gray-500 font-medium">Amount</th>
+                  <tr className="border-b border-gray-200 dark:border-dark-border">
+                    <th className="pb-2 text-left text-xs uppercase tracking-wide text-gray-500 dark:text-dark-muted font-medium">Date</th>
+                    <th className="pb-2 text-left text-xs uppercase tracking-wide text-gray-500 dark:text-dark-muted font-medium">Description</th>
+                    <th className="pb-2 text-right text-xs uppercase tracking-wide text-gray-500 dark:text-dark-muted font-medium">Amount</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.recentTransactions.map((tx) => (
-                    <tr key={tx.id} className="border-b border-gray-100">
-                      <td className="py-3 text-gray-500 whitespace-nowrap">
+                    <tr key={tx.id} className="border-b border-gray-100 dark:border-dark-border">
+                      <td className="py-3 text-gray-500 dark:text-dark-muted whitespace-nowrap">
                         {new Date(tx.date).toLocaleDateString("en-CA")}
                       </td>
-                      <td className="py-3 text-gray-900">{tx.description}</td>
+                      <td className="py-3 text-gray-900 dark:text-dark-text">{tx.description}</td>
                       <td className={`py-3 text-right font-mono ${
                         Number(tx.amount) < 0 ? "text-red-600" : "text-green-600"
                       }`}>
@@ -175,8 +175,8 @@ export default function DashboardPage() {
               </table>
             </div>
           ) : (
-            <div className="mt-4 py-12 text-center border border-gray-200 rounded">
-              <p className="text-gray-500">No transactions yet.</p>
+            <div className="mt-4 py-12 text-center border border-gray-200 dark:border-dark-border rounded">
+              <p className="text-gray-500 dark:text-dark-muted">No transactions yet.</p>
               <Link href="/import" className="mt-2 inline-block text-sm text-[#0d6efd] hover:underline">
                 Import your first CSV &rarr;
               </Link>
@@ -187,7 +187,7 @@ export default function DashboardPage() {
         {/* Right sidebar - Budgets */}
         <div>
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-gray-900">
+            <h2 className="text-lg font-bold text-gray-900 dark:text-dark-text">
               <span className="border-b-2 border-[#0d6efd] pb-1">Budgets</span>
             </h2>
             <Link href="/budgets" className="text-sm text-[#0d6efd] hover:underline">
@@ -200,14 +200,14 @@ export default function DashboardPage() {
               {data.budgets.map((budget) => {
                 const percentage = Math.min((budget.spent / budget.monthlyLimit) * 100, 100);
                 return (
-                  <div key={budget.id} className="border-b border-gray-100 pb-4">
+                  <div key={budget.id} className="border-b border-gray-100 dark:border-dark-border pb-4">
                     <div className="flex items-baseline justify-between">
-                      <span className="text-sm font-semibold text-gray-900">{budget.category.name}</span>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-sm font-semibold text-gray-900 dark:text-dark-text">{budget.category.name}</span>
+                      <span className="text-xs text-gray-500 dark:text-dark-muted">
                         ${budget.spent.toFixed(0)} / ${budget.monthlyLimit.toFixed(0)}
                       </span>
                     </div>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100">
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100 dark:bg-dark-bg">
                       <div
                         className={`h-full rounded-full ${
                           percentage >= 100 ? "bg-red-500" : percentage >= 80 ? "bg-orange-500" : "bg-[#0d6efd]"
@@ -221,7 +221,7 @@ export default function DashboardPage() {
             </div>
           ) : (
             <div className="mt-4 py-8 text-center">
-              <p className="text-sm text-gray-500">No budgets set.</p>
+              <p className="text-sm text-gray-500 dark:text-dark-muted">No budgets set.</p>
               <Link href="/budgets" className="mt-1 inline-block text-sm text-[#0d6efd] hover:underline">
                 Set a budget &rarr;
               </Link>

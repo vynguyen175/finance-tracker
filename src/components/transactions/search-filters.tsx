@@ -46,15 +46,15 @@ export function SearchFilters({ categories, onFiltersChange }: SearchFiltersProp
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className="space-y-1">
-          <label className="block text-sm font-medium text-gray-700">Category</label>
+          <label className="block text-sm font-medium text-gray-700 dark:text-dark-muted">Category</label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="block w-full rounded-lg border border-gray-300 dark:border-dark-border bg-white dark:bg-dark-surface px-3 py-2 text-sm text-gray-900 dark:text-dark-text focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
-            <option value="">All categories</option>
+            <option value="" className="bg-white dark:bg-dark-surface text-gray-900 dark:text-dark-text">All categories</option>
             {categories.map((cat) => (
-              <option key={cat.id} value={cat.id}>{cat.name}</option>
+              <option key={cat.id} value={cat.id} className="bg-white dark:bg-dark-surface text-gray-900 dark:text-dark-text">{cat.name}</option>
             ))}
           </select>
         </div>

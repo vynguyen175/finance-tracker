@@ -24,9 +24,9 @@ export function ConfirmDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="fixed inset-0 bg-black/40" onClick={onCancel} />
-      <div className="relative z-10 w-full max-w-sm rounded bg-white p-6 shadow-xl">
-        <h3 className="text-lg font-bold text-gray-900">{title}</h3>
-        <p className="mt-2 text-sm text-gray-600">{message}</p>
+      <div className="relative z-10 w-full max-w-sm rounded bg-white dark:bg-dark-surface p-6 shadow-xl">
+        <h3 className="text-lg font-bold text-gray-900 dark:text-dark-text">{title}</h3>
+        <p className="mt-2 text-sm text-gray-600 dark:text-dark-muted">{message}</p>
         <div className="mt-6 flex justify-end gap-3">
           <Button variant="secondary" size="sm" onClick={onCancel}>
             Cancel

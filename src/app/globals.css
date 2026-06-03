@@ -7,15 +7,32 @@
     border-color: theme("colors.gray.200");
   }
 
+  button, a, select, option, [role="button"], label[for], input[type="checkbox"], input[type="radio"], input[type="color"] {
+    cursor: pointer;
+  }
+
+  .dark * {
+    border-color: #2D3A5C;
+  }
+
   ::selection {
     background-color: theme("colors.blue.100");
     color: theme("colors.blue.900");
+  }
+
+  .dark ::selection {
+    background-color: #1C2541;
+    color: #38BDF8;
   }
 }
 
 @layer components {
   .page-title {
     @apply text-2xl font-bold text-gray-900 tracking-tight;
+  }
+
+  .dark .page-title {
+    color: #F8FAFC;
   }
 }
 

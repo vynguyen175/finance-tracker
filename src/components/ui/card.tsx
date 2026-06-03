@@ -13,7 +13,7 @@ export function Card({ children, className = "", padding = "md", ...props }: Car
 
   return (
     <div
-      className={`rounded border border-gray-200 bg-white ${paddings[padding]} ${className}`}
+      className={`rounded border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-surface ${paddings[padding]} ${className}`}
       {...props}
     >
       {children}
