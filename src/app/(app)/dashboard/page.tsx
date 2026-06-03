@@ -18,6 +18,14 @@ interface Transaction {
   category: Category | null;
 }
 
+interface RecurringItem {
+  description: string;
+  amount: number;
+  frequency: string;
+  lastDate: string;
+  count: number;
+}
+
 interface BudgetSummary {
   id: string;
   monthlyLimit: number;
@@ -46,6 +54,7 @@ interface DashboardData {
 
 export default function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
+  const [recurring, setRecurring] = useState<RecurringItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -63,6 +72,16 @@ export default function DashboardPage() {
       }
     }
     fetchDashboard();
+    async function fetchRecurring() {
+      try {
+        const res = await fetch("/api/recurring");
+        if (res.ok) {
+          const json = await res.json();
+          setRecurring(json.recurring);
+        }
+      } catch {}
+    }
+    fetchRecurring();
   }, []);
 
   async function dismissAlert(id: string) {
@@ -229,6 +248,41 @@ export default function DashboardPage() {
           )}
         </div>
       </div>
+
+      {/* Recurring Transactions */}
+      {recurring.length > 0 ? (
+        <div className="mt-8">
+          <h2 className="text-lg font-bold text-gray-900 dark:text-dark-text">
+            <span className="border-b-2 border-[#0d6efd] pb-1">Recurring Transactions</span>
+          </h2>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 dark:border-dark-border">
+                  <th className="pb-2 text-left text-xs uppercase tracking-wide text-gray-500 dark:text-dark-muted font-medium">Merchant</th>
+                  <th className="pb-2 text-right text-xs uppercase tracking-wide text-gray-500 dark:text-dark-muted font-medium">Amount</th>
+                  <th className="pb-2 text-left text-xs uppercase tracking-wide text-gray-500 dark:text-dark-muted font-medium">Frequency</th>
+                  <th className="pb-2 text-right text-xs uppercase tracking-wide text-gray-500 dark:text-dark-muted font-medium">Occurrences</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recurring.map((r) => (
+                  <tr key={r.description} className="border-b border-gray-100 dark:border-dark-border">
+                    <td className="py-3 text-gray-900 dark:text-dark-text">{r.description}</td>
+                    <td className="py-3 text-right font-mono text-red-600">${r.amount.toFixed(2)}</td>
+                    <td className="py-3">
+                      <span className="inline-block rounded-full bg-gray-100 dark:bg-dark-bg px-2.5 py-0.5 text-xs font-medium text-gray-700 dark:text-dark-muted capitalize">
+                        {r.frequency}
+                      </span>
+                    </td>
+                    <td className="py-3 text-right text-gray-500 dark:text-dark-muted">{r.count}x</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
