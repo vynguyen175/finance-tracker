@@ -4,6 +4,8 @@ import { useState, useEffect, useCallback } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { LoadingDots } from "@/components/ui/loading-dots";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { useToast } from "@/components/ui/toast";
 
 interface Category {
   id: string;
@@ -45,9 +47,11 @@ function getProgressColor(percentage: number): string {
 }
 
 export default function BudgetsPage() {
+  const { toast } = useToast();
   const [month, setMonth] = useState(getCurrentMonth());
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [showAddForm, setShowAddForm] = useState(false);
   const [newCategoryId, setNewCategoryId] = useState("");
@@ -104,13 +108,16 @@ export default function BudgetsPage() {
       });
 
       if (res.ok) {
+        toast("Budget added");
         setShowAddForm(false);
         setNewCategoryId("");
         setNewLimit("");
         fetchBudgets();
+      } else {
+        toast("Failed to add budget", "error");
       }
     } catch {
-      // Handle silently
+      toast("Something went wrong", "error");
     }
   }
 
@@ -125,21 +132,32 @@ export default function BudgetsPage() {
       });
 
       if (res.ok) {
+        toast("Budget updated");
         setEditingId(null);
         setEditLimit("");
         fetchBudgets();
+      } else {
+        toast("Failed to update budget", "error");
       }
     } catch {
-      // Handle silently
+      toast("Something went wrong", "error");
     }
   }
 
-  async function handleDeleteBudget(id: string) {
+  async function handleDeleteBudget() {
+    if (!deleteId) return;
     try {
-      const res = await fetch(`/api/budgets/${id}`, { method: "DELETE" });
-      if (res.ok) fetchBudgets();
+      const res = await fetch(`/api/budgets/${deleteId}`, { method: "DELETE" });
+      if (res.ok) {
+        toast("Budget deleted");
+        fetchBudgets();
+      } else {
+        toast("Failed to delete budget", "error");
+      }
     } catch {
-      // Handle silently
+      toast("Something went wrong", "error");
+    } finally {
+      setDeleteId(null);
     }
   }
 
@@ -209,7 +227,7 @@ export default function BudgetsPage() {
                             </svg>
                           </button>
                           <button
-                            onClick={() => handleDeleteBudget(budget.id)}
+                            onClick={() => setDeleteId(budget.id)}
                             className="rounded p-1 text-gray-400 hover:text-red-600"
                           >
                             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -305,6 +323,14 @@ export default function BudgetsPage() {
           )}
         </>
       )}
+
+      <ConfirmDialog
+        isOpen={deleteId !== null}
+        title="Delete this budget?"
+        message="This will remove the budget. Your transactions are not affected."
+        onConfirm={handleDeleteBudget}
+        onCancel={() => setDeleteId(null)}
+      />
     </div>
   );
 }
