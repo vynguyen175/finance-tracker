@@ -141,7 +141,7 @@ export default function AnalyticsPage() {
                 tick={{ fontSize: 12, fill: "#71717a" }}
               />
               <Tooltip
-                formatter={(value: number) => [`$${value.toFixed(2)}`, "Spent"]}
+                formatter={(value) => [`$${Number(value).toFixed(2)}`, "Spent"]}
                 labelFormatter={formatMonth}
               />
               <Line
@@ -180,7 +180,7 @@ export default function AnalyticsPage() {
                       <Cell key={i} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(value: number) => `$${value.toFixed(2)}`} />
+                  <Tooltip formatter={(value) => `$${Number(value).toFixed(2)}`} />
                 </PieChart>
               </ResponsiveContainer>
               <div className="flex-1 space-y-2">
@@ -209,7 +209,7 @@ export default function AnalyticsPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#e4e4e7" />
                 <XAxis type="number" tickFormatter={(v) => `$${v}`} tick={{ fontSize: 11, fill: "#71717a" }} />
                 <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#71717a" }} width={80} />
-                <Tooltip formatter={(value: number) => `$${value.toFixed(2)}`} />
+                <Tooltip formatter={(value) => `$${Number(value).toFixed(2)}`} />
                 <Bar dataKey="current" fill="#0d6efd" name="This month" radius={[0, 4, 4, 0]} />
                 <Bar dataKey="previous" fill="#d4d4d8" name="Last month" radius={[0, 4, 4, 0]} />
               </BarChart>
@@ -229,7 +229,7 @@ export default function AnalyticsPage() {
               <CartesianGrid strokeDasharray="3 3" stroke="#e4e4e7" />
               <XAxis type="number" tickFormatter={(v) => `$${v}`} tick={{ fontSize: 12, fill: "#71717a" }} />
               <YAxis type="category" dataKey="name" tick={{ fontSize: 12, fill: "#71717a" }} width={120} />
-              <Tooltip formatter={(value: number) => `$${value.toFixed(2)}`} />
+              <Tooltip formatter={(value) => `$${Number(value).toFixed(2)}`} />
               <Bar dataKey="amount" fill="#0d6efd" radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
