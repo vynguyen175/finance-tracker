@@ -1,4 +1,5 @@
 import { prisma } from "./prisma";
+import { Prisma } from "@/generated/prisma/client";
 
 interface NewTransaction {
   description: string;
@@ -26,7 +27,7 @@ export async function generateAlerts(userId: string, newTransactions: NewTransac
         type: a.type,
         title: a.title,
         message: a.message,
-        metadata: a.metadata ?? null,
+        metadata: (a.metadata as Prisma.InputJsonValue) ?? Prisma.JsonNull,
       })),
     });
   }

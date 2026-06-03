@@ -142,7 +142,7 @@ export default function AnalyticsPage() {
               />
               <Tooltip
                 formatter={(value) => [`$${Number(value).toFixed(2)}`, "Spent"]}
-                labelFormatter={formatMonth}
+                labelFormatter={(label) => formatMonth(String(label))}
               />
               <Line
                 type="monotone"
