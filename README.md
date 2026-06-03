@@ -2,6 +2,8 @@
 
 Personal finance tracker for Canadian banks. Import TD CSV statements, auto-categorize transactions, set budgets, and get smart alerts when spending patterns change.
 
+**Live Demo:** [finance-tracker-theta-ruby.vercel.app](https://finance-tracker-theta-ruby.vercel.app/)
+
 ![Dashboard](public/screenshots/dashboard.png)
 
 ## Features

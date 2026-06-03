@@ -131,16 +131,9 @@ export default function SettingsPage() {
 
   async function handleExport() {
     try {
-      const res = await fetch("/api/transactions?page=1&sortBy=date&sortOrder=desc");
+      const res = await fetch("/api/export");
       if (!res.ok) return;
-      const data = await res.json();
-
-      const header = "Date,Description,Amount,Category\n";
-      const rows = data.transactions.map((tx: { date: string; description: string; amount: string; category?: { name: string } }) =>
-        `${new Date(tx.date).toLocaleDateString("en-CA")},"${tx.description}",${tx.amount},${tx.category?.name ?? "Uncategorized"}`
-      ).join("\n");
-
-      const blob = new Blob([header + rows], { type: "text/csv" });
+      const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
