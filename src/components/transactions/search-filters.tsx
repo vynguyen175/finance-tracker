@@ -44,7 +44,7 @@ export function SearchFilters({ categories, onFiltersChange }: SearchFiltersProp
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className="space-y-1">
           <label className="block text-sm font-medium text-gray-700">Category</label>
           <select

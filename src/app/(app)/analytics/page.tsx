@@ -158,7 +158,7 @@ export default function AnalyticsPage() {
         )}
       </Card>
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Category Breakdown */}
         <Card>
           <h2 className="mb-4 text-lg font-semibold text-gray-900">Category Breakdown</h2>

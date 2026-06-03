@@ -20,7 +20,7 @@ export default function LandingPage() {
       </nav>
 
       {/* Hero: split layout */}
-      <section className="px-8 py-20 max-w-6xl mx-auto grid grid-cols-2 gap-16 items-center">
+      <section className="px-4 md:px-8 py-12 md:py-20 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
         <div>
           <h1 className="text-[44px] font-bold text-gray-900 leading-[1.15] tracking-tight">
             Your finances, finally clear
@@ -85,7 +85,7 @@ export default function LandingPage() {
 
       {/* Stats bar */}
       <div className="border-t border-b border-gray-200">
-        <div className="flex items-center justify-center gap-16 py-10 max-w-4xl mx-auto text-center">
+        <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 py-10 max-w-4xl mx-auto text-center">
           <div>
             <p className="text-3xl font-bold text-gray-900">11</p>
             <p className="mt-1 text-sm text-gray-500">Categories</p>
@@ -113,7 +113,7 @@ export default function LandingPage() {
         <h2 className="text-2xl font-bold text-gray-900">Built for Canadian banking</h2>
         <p className="mt-2 text-gray-500">Designed for TD Bank users who want to understand their spending.</p>
 
-        <div className="mt-12 grid grid-cols-2 gap-8">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="border border-gray-200 rounded-lg p-6">
             <h3 className="text-sm font-bold text-gray-900">Smart CSV Parsing</h3>
             <p className="mt-2 text-sm text-gray-500 leading-relaxed">Handles TD&apos;s format, cleans merchant names, removes location codes, detects duplicates.</p>

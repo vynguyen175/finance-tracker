@@ -90,7 +90,7 @@ export default function DashboardPage() {
       <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dashboard</h1>
 
       {/* Stats bar - horizontal like Investopedia ticker */}
-      <div className="mt-6 flex items-center gap-8 border-b border-gray-200 pb-5">
+      <div className="mt-6 flex flex-wrap items-center gap-6 md:gap-8 border-b border-gray-200 pb-5">
         <div>
           <p className="text-xs uppercase tracking-wide text-gray-500">Spent</p>
           <p className="mt-1 text-xl font-bold text-gray-900 tabular-nums">${data.totalExpenses.toFixed(2)}</p>
@@ -135,9 +135,9 @@ export default function DashboardPage() {
       ) : null}
 
       {/* Main content: magazine layout */}
-      <div className="mt-8 grid grid-cols-3 gap-8">
+      <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Left column - Recent Transactions (takes 2 cols) */}
-        <div className="col-span-2">
+        <div className="md:col-span-2">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-gray-900">
               <span className="border-b-2 border-[#0d6efd] pb-1">Recent Transactions</span>
