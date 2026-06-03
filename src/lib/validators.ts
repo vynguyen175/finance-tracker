@@ -66,6 +66,13 @@ export const categoryUpdateSchema = z.object({
   categoryId: z.string().nullable(),
 });
 
+export const transactionUpdateSchema = z.object({
+  description: z.string().min(1, "Description is required").optional(),
+  amount: z.number().refine((n) => n !== 0, "Amount cannot be zero").optional(),
+  date: z.string().optional(),
+  categoryId: z.string().nullable().optional(),
+});
+
 export const createBudgetSchema = z.object({
   categoryId: z.string().min(1, "Category is required"),
   monthlyLimit: z.number().positive("Limit must be greater than 0"),

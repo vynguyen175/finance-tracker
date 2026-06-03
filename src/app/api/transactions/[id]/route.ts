@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { categoryUpdateSchema } from "@/lib/validators";
+import { transactionUpdateSchema } from "@/lib/validators";
 
 export async function PATCH(
   request: Request,
@@ -15,9 +15,10 @@ export async function PATCH(
     }
 
     const body = await request.json();
-    const parsed = categoryUpdateSchema.safeParse(body);
+    const parsed = transactionUpdateSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid category" }, { status: 400 });
+      const msg = parsed.error.issues[0]?.message ?? "Invalid input";
+      return NextResponse.json({ error: msg }, { status: 400 });
     }
 
     const transaction = await prisma.transaction.findFirst({
@@ -38,12 +39,20 @@ export async function PATCH(
       }
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const updateData: any = {};
+
+    if (parsed.data.description !== undefined) updateData.description = parsed.data.description;
+    if (parsed.data.amount !== undefined) updateData.amount = parsed.data.amount;
+    if (parsed.data.date !== undefined) updateData.date = new Date(parsed.data.date);
+    if (parsed.data.categoryId !== undefined) {
+      updateData.categoryId = parsed.data.categoryId;
+      updateData.isManualCategory = true;
+    }
+
     const updated = await prisma.transaction.update({
       where: { id: params.id },
-      data: {
-        categoryId: parsed.data.categoryId,
-        isManualCategory: true,
-      },
+      data: updateData,
       include: {
         category: { select: { id: true, name: true, color: true, icon: true } },
       },
